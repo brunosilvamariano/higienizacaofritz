@@ -19,6 +19,7 @@ docs/estrutura-limpeza.txt
 docs/estrutura-planejada.txt
 docs/guias/arquitetura.md
 docs/guias/dependencias.md
+docs/guias/imagens-ilustrativas.md
 docs/guias/operacao.md
 docs/guias/privacidade.md
 docs/guias/reutilizacao.md
@@ -45,6 +46,8 @@ src/assets/fonts/inter/Inter-Variable.ttf
 src/assets/fonts/inter/OFL.txt
 src/assets/icons/tabler/LICENSE
 src/assets/images/pages/home/about-fritz/about.webp
+src/assets/images/pages/home/before-after/sofa-antes-ilustrativo.webp
+src/assets/images/pages/home/before-after/sofa-depois-ilustrativo.webp
 src/assets/images/pages/home/hero/desktop.webp
 src/assets/images/pages/home/hero/hero.webp
 src/assets/images/pages/home/services/estofados.webp
@@ -111,6 +114,9 @@ src/lib/navigate-anchor.ts
 src/lib/plain-click.ts
 src/sections/home/about-fritz/about.css
 src/sections/home/about-fritz/about.tsx
+src/sections/home/before-after/before-after.content.ts
+src/sections/home/before-after/before-after.css
+src/sections/home/before-after/before-after.tsx
 src/sections/home/contact/contact.content.ts
 src/sections/home/contact/contact.css
 src/sections/home/contact/contact.tsx

@@ -640,40 +640,42 @@
 }
 @media (width<=767px) {
   #avaliacoes .google-summary {
-    text-align: center;
+    text-align: left;
     max-width: none;
     border: 0;
     border-radius: 0;
     justify-self: stretch;
     align-items: center;
-    padding: 22px 0 0;
-    display: flex;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'place wordmark' 'rating wordmark';
+    gap: 8px 20px;
+    padding: 0;
+    display: grid;
   }
 }
 @media (width<=767px) {
   #avaliacoes .google-summary:before {
-    width: 120px;
-    height: 3px;
-    top: 0;
-    left: 50%;
-    right: auto;
-    transform: translate(-50%);
+    content: none;
   }
 }
 @media (width<=767px) {
   #avaliacoes .google-summary .google-wordmark {
+    grid-area: wordmark;
+    margin: 0;
     font-size: 2rem;
     line-height: 1.2;
   }
 }
 @media (width<=767px) {
   #avaliacoes .google-place-label {
-    margin-top: 10px;
+    grid-area: place;
+    margin: 0;
   }
 }
 @media (width<=767px) {
   #avaliacoes .google-rating {
-    margin: 12px 0 0;
+    grid-area: rating;
+    margin: 0;
   }
 }
 @media (width<=767px) {

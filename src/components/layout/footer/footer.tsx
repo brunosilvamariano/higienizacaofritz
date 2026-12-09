@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import { ArrowUpRight } from '@/components/ui/icons';
-import WhatsAppIcon from '@/components/ui/icons';
 import developerSignature from '@/assets/images/shared/bruno-mariano/assinatura-branca.png';
 import { Brand } from '@/components/layout/header/brand';
 import { contact, whatsappUrl } from '@/config/contact';
@@ -32,15 +31,6 @@ export function Footer() {
               <br />
               Cuidado com a sua casa.
             </p>
-            <a
-              className="footer-cta tw:inline-flex tw:items-center tw:gap-3"
-              href={contactUrl}
-            >
-              Falar com o Fritz
-              <span>
-                <WhatsAppIcon size={18} />
-              </span>
-            </a>
           </div>
           <nav className="footer-col" aria-label="Navegação do rodapé">
             <h3>Navegar</h3>

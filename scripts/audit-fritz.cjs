@@ -10,6 +10,7 @@ async function audit() {
     'sobre',
     'conexoes',
     'como-funciona',
+    'antes-e-depois',
     'avaliacoes',
     'duvidas',
     'contato',

@@ -17,22 +17,23 @@
 
 # Fritz · cuidado em cada detalhe
 
-Uma experiência institucional de página única para **higienização e impermeabilização de estofados em Joinville e região**. Fotografias reais, conteúdo direto e contato pelo WhatsApp, com atenção à navegação, à leitura no celular e à escolha de privacidade.
+Uma experiência institucional de página única para **higienização e impermeabilização de estofados em Joinville e região**. Fotografias da Fritz, comparador ilustrativo identificado, conteúdo direto e contato pelo WhatsApp, com atenção à navegação, à leitura no celular e à escolha de privacidade.
 
 ![Prévia real da página inicial da Fritz](src/assets/images/shared/fritz/social-share.jpg)
 
 ## A experiência
 
-| Conteúdo     | Experiência                                                             |
-| ------------ | ----------------------------------------------------------------------- |
-| Apresentação | Hero com retrato real, chamada principal e acesso aos serviços.         |
-| Serviços     | Fotografias amplas, informações conectadas e orçamento contextualizado. |
-| Sobre        | Retrato com recorte, redes oficiais e identidade da Fritz.              |
-| Atendimento  | Sete cidades reais e processo apresentado em etapas.                    |
-| Avaliações   | Relatos atribuídos, link para a fonte, deslize e teclado.               |
-| Dúvidas      | Acordeão nativo com perguntas do atendimento.                           |
-| Contato      | Fotos reais, contraste para leitura e WhatsApp.                         |
-| Privacidade  | Política integrada e preferências revisáveis no rodapé.                 |
+| Conteúdo       | Experiência                                                                    |
+| -------------- | ------------------------------------------------------------------------------ |
+| Apresentação   | Hero com retrato real, chamada principal e acesso aos serviços.                |
+| Serviços       | Fotografias amplas, informações conectadas e orçamento contextualizado.        |
+| Sobre          | Retrato com recorte, redes oficiais e identidade da Fritz.                     |
+| Atendimento    | Sete cidades reais e processo apresentado em etapas.                           |
+| Antes e depois | Comparador por mouse, toque e teclado, com imagens ilustrativas identificadas. |
+| Avaliações     | Relatos atribuídos, link para a fonte, deslize e teclado.                      |
+| Dúvidas        | Acordeão nativo com perguntas do atendimento.                                  |
+| Contato        | Fotos reais, contraste para leitura e WhatsApp.                                |
+| Privacidade    | Política integrada e preferências revisáveis no rodapé.                        |
 
 ### Imagens que pertencem à história da Fritz
 
@@ -88,17 +89,18 @@ A auditoria verifica a resposta HTTP real: seções, H1, atributos alt, IDs e re
 
 ## Documentação
 
-| Guia                                                     | O que resolve                                                 |
-| -------------------------------------------------------- | ------------------------------------------------------------- |
-| [Arquitetura](docs/guias/arquitetura.md)                 | Organização da página, módulos e responsabilidades.           |
-| [Operação e manutenção](docs/guias/operacao.md)          | Instalação, publicação, conteúdo e rotina de entrega.         |
-| [Privacidade e consentimento](docs/guias/privacidade.md) | Categorias, registro, renovação e testes.                     |
-| [Autoria e reutilização](docs/guias/reutilizacao.md)     | Limites, materiais do cliente e cláusula contratual sugerida. |
-| [Direitos de uso](LICENSE.md)                            | Condições do repositório e direitos de terceiros.             |
-| [Dependências](docs/guias/dependencias.md)               | Bibliotecas e recursos efetivamente utilizados.               |
-| [Tailwind e CSS](docs/guias/tailwind-e-css.md)           | Separação entre utilidades e estilos editoriais.              |
-| [Design Brief](docs/design-brief.md)                     | Direções visuais e decisões documentadas.                     |
-| [Inventário completo](docs/estrutura-limpeza.txt)        | Arquivos ativos, sem node_modules ou artefatos de build.      |
+| Guia                                                       | O que resolve                                                  |
+| ---------------------------------------------------------- | -------------------------------------------------------------- |
+| [Arquitetura](docs/guias/arquitetura.md)                   | Organização da página, módulos e responsabilidades.            |
+| [Operação e manutenção](docs/guias/operacao.md)            | Instalação, publicação, conteúdo e rotina de entrega.          |
+| [Privacidade e consentimento](docs/guias/privacidade.md)   | Categorias, registro, renovação e testes.                      |
+| [Imagens ilustrativas](docs/guias/imagens-ilustrativas.md) | Procedência, prompts e substituição das imagens do comparador. |
+| [Autoria e reutilização](docs/guias/reutilizacao.md)       | Limites, materiais do cliente e cláusula contratual sugerida.  |
+| [Direitos de uso](LICENSE.md)                              | Condições do repositório e direitos de terceiros.              |
+| [Dependências](docs/guias/dependencias.md)                 | Bibliotecas e recursos efetivamente utilizados.                |
+| [Tailwind e CSS](docs/guias/tailwind-e-css.md)             | Separação entre utilidades e estilos editoriais.               |
+| [Design Brief](docs/design-brief.md)                       | Direções visuais e decisões documentadas.                      |
+| [Inventário completo](docs/estrutura-limpeza.txt)          | Arquivos ativos, sem node_modules ou artefatos de build.       |
 
 <details>
 <summary><strong>Mapa do projeto</strong></summary>

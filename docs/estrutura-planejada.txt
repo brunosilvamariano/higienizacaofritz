@@ -1,3 +1,6 @@
+Revisão concluída: antes e depois, resumo Google, contato e rodapé
+Imagens ilustrativas geradas por IA, com autorização expressa e identificação pública.
+
 [existente] .editorconfig
 [existente] .env.example
 [existente] .github/workflows/ci.yml
@@ -6,12 +9,20 @@
 [existente] .npmrc
 [existente] .prettierignore
 [existente] AGENTS.md
+[existente] LICENSE.md
 [existente] README.md
 [existente] biome.json
+[existente] docs/assets/banner.gif
+[existente] docs/assets/banner.svg
 [existente] docs/design-brief.md
 [existente] docs/estrutura-limpeza.txt
+[existente] docs/estrutura-planejada.txt
 [existente] docs/guias/arquitetura.md
 [existente] docs/guias/dependencias.md
+[criado nesta revisão] docs/guias/imagens-ilustrativas.md
+[existente] docs/guias/operacao.md
+[existente] docs/guias/privacidade.md
+[existente] docs/guias/reutilizacao.md
 [existente] docs/guias/secao-modelo.md
 [existente] docs/guias/tailwind-e-css.md
 [existente] next-env.d.ts
@@ -35,6 +46,8 @@
 [existente] src/assets/fonts/inter/OFL.txt
 [existente] src/assets/icons/tabler/LICENSE
 [existente] src/assets/images/pages/home/about-fritz/about.webp
+[criado nesta revisão] src/assets/images/pages/home/before-after/sofa-antes-ilustrativo.webp
+[criado nesta revisão] src/assets/images/pages/home/before-after/sofa-depois-ilustrativo.webp
 [existente] src/assets/images/pages/home/hero/desktop.webp
 [existente] src/assets/images/pages/home/hero/hero.webp
 [existente] src/assets/images/pages/home/services/estofados.webp
@@ -64,8 +77,11 @@
 [existente] src/assets/images/shared/fritz/google-reviews/thays-leal.webp
 [existente] src/assets/images/shared/fritz/google-reviews/vera-r.webp
 [existente] src/assets/images/shared/fritz/social-share.jpg
+[existente] src/components/analytics/consent-preferences.ts
 [existente] src/components/analytics/consent.css
 [existente] src/components/analytics/consent.tsx
+[existente] src/components/analytics/privacy-policy.css
+[existente] src/components/analytics/privacy-policy.tsx
 [existente] src/components/analytics/tracking-runtime.ts
 [existente] src/components/layout/anchor-navigation.tsx
 [existente] src/components/layout/footer/footer.css
@@ -87,6 +103,7 @@
 [existente] src/config/contact.ts
 [existente] src/config/legacy-redirects.ts
 [existente] src/config/metadata.ts
+[existente] src/config/privacy.ts
 [existente] src/config/routes.ts
 [existente] src/config/site.ts
 [existente] src/config/tracking.ts
@@ -97,6 +114,9 @@
 [existente] src/lib/plain-click.ts
 [existente] src/sections/home/about-fritz/about.css
 [existente] src/sections/home/about-fritz/about.tsx
+[criado nesta revisão] src/sections/home/before-after/before-after.content.ts
+[criado nesta revisão] src/sections/home/before-after/before-after.css
+[criado nesta revisão] src/sections/home/before-after/before-after.tsx
 [existente] src/sections/home/contact/contact.content.ts
 [existente] src/sections/home/contact/contact.css
 [existente] src/sections/home/contact/contact.tsx
@@ -121,6 +141,7 @@
 [existente] src/styles/site.css
 [existente] src/styles/tailwind-theme.css
 [existente] src/styles/tokens.css
+[existente] tests/unit/consent-preferences.test.cjs
 [existente] tests/unit/contact.test.cjs
 [existente] tests/unit/helpers/load-ts.cjs
 [existente] tests/unit/plain-click.test.cjs
@@ -130,15 +151,3 @@
 [existente] tests/unit/tracking-config.test.cjs
 [existente] tests/unit/tracking.test.cjs
 [existente] tsconfig.json
-[criado nesta revisão] LICENSE.md
-[criado nesta revisão] docs/estrutura-planejada.txt
-[criado nesta revisão] docs/assets/banner.gif
-[criado nesta revisão] docs/assets/banner.svg
-[criado nesta revisão] docs/guias/operacao.md
-[criado nesta revisão] docs/guias/privacidade.md
-[criado nesta revisão] docs/guias/reutilizacao.md
-[criado nesta revisão] src/components/analytics/consent-preferences.ts
-[criado nesta revisão] src/components/analytics/privacy-policy.css
-[criado nesta revisão] src/components/analytics/privacy-policy.tsx
-[criado nesta revisão] src/config/privacy.ts
-[criado nesta revisão] tests/unit/consent-preferences.test.cjs

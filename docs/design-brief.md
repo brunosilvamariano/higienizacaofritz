@@ -1,5 +1,13 @@
 # Fritz — correção e limpeza
 
+## Antes e depois e ajustes de composição — 9 de dezembro de 2026
+
+Adicionar uma seção editorial de antes e depois após o processo e antes das avaliações. Composição elegante com título na escala compartilhada, fotografia ampla em moldura discreta, comparação por controle deslizante acessível e rótulos Antes/Depois, detalhes em azul, sem métricas ou promessas de resultado. O proprietário autorizou expressamente gerar imagens com aparência fotográfica em vez de fornecer pares reais. Usar uma cena ilustrativa de sofá e sua versão higienizada, preservando cenário, enquadramento e textura. Identificar claramente a comparação como ilustrativa, gerada por IA, sem atribuí-la a um atendimento da Fritz. Registrar procedência e prompts na documentação. Componentes e conteúdo seguem a arquitetura por seção; não adicionar dependências.
+
+No mobile, alinhar Fritz/Joinville e estrelas em uma coluna à esquerda e a marca Google à direita, preservando cores oficiais e o restante do carrossel. Centralizar verticalmente o conteúdo do contato removendo o deslocamento para baixo, sem alterar sua altura ou enquadramento. No rodapé, remover somente o CTA Falar com o Fritz e alinhar a marca e a descrição à esquerda. Preservar navegação, contato, crédito, links de privacidade e demais seções.
+
+Conferência no navegador: cinco larguras (320, 390, 768, 1024 e 1440 px), sem transbordamento horizontal ou imagens quebradas. Controle deslizante respondeu ao clique, setas, Home e End, com texto acessível sincronizado e foco visível. No contato, margens verticais equilibradas: 88 px no mobile de 390 px e 158,8125 px no desktop de 1440 px; altura desktop mantida em 680 px. Rodapé mobile com marca e descrição em x=24 px, sem o CTA removido. Resumo Google mantém cores oficiais e estrelas abaixo da identificação. Imagens geradas pela ferramenta integrada e otimizadas em WebP, com procedência e prompts documentados. Passaram os 34 testes existentes e o build final webpack; nenhuma dependência foi adicionada.
+
 ## Documentação, privacidade e ajuste mobile — dezembro de 2026
 
 Criar README com capa azul animada discreta, alternativa estática para movimento reduzido, fotografias reais do projeto, navegação e guias técnicos. A capa pertence somente à documentação; não alterar a apresentação do site. Documentar autoria, licenças e uma proposta contratual de reserva de reutilização, separando código genérico de materiais da Fritz.
