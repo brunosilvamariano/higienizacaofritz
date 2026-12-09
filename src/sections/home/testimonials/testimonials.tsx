@@ -1,233 +1,260 @@
 'use client';
-
 import Image from 'next/image';
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { googleReviews } from '@/content/google-reviews';
-import { GoogleIcon, GoogleWord } from '@/components/ui/social-icons';
-import { HoverLabel } from '@/components/ui/hover-label';
-import { SectionEyebrow } from '@/components/ui/section-eyebrow';
-import { TitleReveal } from '@/animations/title-reveal';
-import './testimonials.css';
+const reviews = googleReviews.items.map((item) => ({
+  author: item.name,
+  photo: item.image,
+  text: item.text,
+  excerpt: item.excerpt,
+  profile: item.profile,
+  rating: 5,
+}));
+const googleProfile = googleReviews.profile;
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import {
+  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
+  Navigation,
+  Star,
+} from '@/components/ui/icons';
 
-function QuoteMark() {
+const maps = googleProfile;
+const directions = googleReviews.reviewUrl;
+
+function GoogleMark({ size = 22 }: { size?: number }) {
   return (
-    <svg
-      className="review-quote-mark"
-      viewBox="0 0 48 40"
-      fill="currentColor"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M4 6h16v14c0 9-5 14-13 16v-6c5-2 7-5 7-10H4V6Zm24 0h16v14c0 9-5 14-13 16v-6c5-2 7-5 7-10H28V6Z" />
+    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M43.6 20.5H24v8h11.2c-1.3 5.1-5.4 8-11.2 8A12.5 12.5 0 1 1 24 11c3.1 0 5.9 1.1 8.1 3.2l6-6A21 21 0 1 0 45 24c0-1.2-.1-2.4-.3-3.5Z"
+      />
+      <path
+        fill="#34A853"
+        d="m7 36 6.6-5A12.5 12.5 0 0 0 24 36.5c3 0 5.4-.8 7.4-2.3l6.5 5A21 21 0 0 1 7 36Z"
+      />
+      <path
+        fill="#FBBC05"
+        d="m5.2 14 7 5.4a12.5 12.5 0 0 0 0 9.2L5.2 34a21 21 0 0 1 0-20Z"
+      />
+      <path
+        fill="#EA4335"
+        d="M5.2 14A21 21 0 0 1 38.1 8.2l-6 6A12.5 12.5 0 0 0 12.2 19.4Z"
+      />
     </svg>
   );
 }
-type Review = (typeof googleReviews.items)[number];
 
-function ReviewCard({
-  item,
-  linked = false,
-}: {
-  item: Review;
-  linked?: boolean;
-}) {
-  return (
-    <article className="review-wall-card">
-      <div className="review-wall-card-top tw:flex tw:items-center tw:justify-between">
-        <span
-          className="review-wall-stars"
-          role="img"
-          aria-label="5 de 5 estrelas"
-        >
-          ★★★★★
-        </span>
-        <GoogleIcon className="review-google-cta-mark" />
-      </div>
-      <blockquote>“{item.text}”</blockquote>
-      <div className="review-wall-author tw:flex tw:items-center">
-        <Image src={item.image} alt="" width={44} height={44} unoptimized />
-        <div>
-          <h3>{item.name}</h3>
-          <p>
-            {item.excerpt ? 'Trecho de avaliação no ' : 'Avaliação no '}
-            <GoogleWord />
-          </p>
-        </div>
-      </div>
-      <QuoteMark />
-      {linked && (
-        <a
-          className="review-wall-source"
-          href={item.profile}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Ver avaliação de ${item.name} no Google — abrir em nova aba`}
-        >
-          Ler no <GoogleWord /> ↗
-        </a>
-      )}
-    </article>
-  );
-}
-
-function subscribeColumns(update: () => void) {
-  const queries = [
-    window.matchMedia('(min-width: 1400px)'),
-    window.matchMedia('(min-width: 1000px)'),
-    window.matchMedia('(min-width: 768px)'),
-  ];
-  for (const query of queries) query.addEventListener('change', update);
-  return () => {
-    for (const query of queries) query.removeEventListener('change', update);
-  };
-}
-
-function getColumnCount() {
-  return window.matchMedia('(min-width: 1400px)').matches
-    ? 4
-    : window.matchMedia('(min-width: 1000px)').matches
-      ? 3
-      : window.matchMedia('(min-width: 768px)').matches
-        ? 2
-        : 1;
-}
-
-export function Testimonials() {
-  const [paused, setPaused] = useState(false);
-  const [running, setRunning] = useState(false);
-  const section = useRef<HTMLElement>(null);
-  const columnCount = useSyncExternalStore(
-    subscribeColumns,
-    getColumnCount,
-    () => 4,
-  );
-  const reviewColumns = Array.from({ length: columnCount }, (_, offset) =>
-    googleReviews.items.filter((_, index) => index % columnCount === offset),
-  );
-
+export default function Testimonials() {
+  const viewport = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [last, setLast] = useState(2);
+  const step = useRef(0);
   useEffect(() => {
-    const element = section.current;
-    if (!element) return;
-    let inView = false;
-    const update = () => setRunning(inView && !document.hidden);
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      update();
-    });
-    observer.observe(element);
-    document.addEventListener('visibilitychange', update);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener('visibilitychange', update);
+    const el = viewport.current;
+    if (!el) return;
+    const measure = () => {
+      const card = el.querySelector<HTMLElement>('.review-note');
+      if (!card) return;
+      step.current = card.getBoundingClientRect().width + 20;
+      const visible =
+        Number.parseInt(
+          getComputedStyle(el).getPropertyValue('--review-visible'),
+          10,
+        ) || 1;
+      setLast(Math.max(0, reviews.length - visible));
+      setActive(Math.round(el.scrollLeft / step.current));
     };
-  }, []);
-
-  useEffect(() => {
-    const wall = section.current?.querySelector<HTMLElement>('.review-wall');
-    if (!wall) return;
-    const tracks = wall.querySelectorAll<HTMLElement>('.review-wall-track');
-    if (tracks.length !== columnCount) return;
-    const rates = [18, 16, 19, 17];
-    const updateSpeed = () => {
-      if (!wall.clientHeight) return;
-      tracks.forEach((track, index) => {
-        const distance = Math.max(0, track.offsetHeight - wall.clientHeight);
-        track.style.setProperty(
-          '--review-speed',
-          `${Math.max(1, distance / rates[index])}s`,
-        );
-      });
-    };
-    const observer = new ResizeObserver(updateSpeed);
-    observer.observe(wall);
-    for (const track of tracks) observer.observe(track);
-    updateSpeed();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    measure();
     return () => observer.disconnect();
-  }, [columnCount]);
-
+  }, []);
+  const go = (target: number) => {
+    const el = viewport.current;
+    if (!el) return;
+    el.scrollTo({
+      left: Math.max(0, Math.min(last, target)) * step.current,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth',
+    });
+  };
+  const keyboard = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      go(active + 1);
+    }
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      go(active - 1);
+    }
+    if (event.key === 'Home') {
+      event.preventDefault();
+      go(0);
+    }
+    if (event.key === 'End') {
+      event.preventDefault();
+      go(last);
+    }
+  };
   return (
     <section
-      ref={section}
-      className="testimonials review-testimonials"
       id="avaliacoes"
-      aria-labelledby="testimonials-title"
-      data-running={running}
+      className="google-reviews section"
+      aria-labelledby="google-title"
     >
-      <div className="review-wall-heading">
-        <div>
-          <SectionEyebrow>Avaliações de clientes</SectionEyebrow>
-          <TitleReveal
-            id="testimonials-title"
-            text="Quem recebeu esse cuidado conta."
-            accent="conta."
-          />
+      <div className="wrap">
+        <div className="google-heading google-heading--center" data-reveal>
+          <p className="google-eyebrow">
+            <GoogleMark size={20} /> AVALIAÇÕES NO GOOGLE
+          </p>
+          <h2 id="google-title">
+            <span className="review-title-line">Quem recebeu esse</span>
+            <span className="review-title-line">
+              cuidado <em>conta.</em>
+            </span>
+          </h2>
+          <p>Experiências de quem já chamou o Fritz, publicadas no Google.</p>
         </div>
-        <button
-          className="review-wall-pause tw:flex tw:items-center"
-          type="button"
-          aria-pressed={paused}
-          onClick={() => setPaused(!paused)}
-        >
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            {paused ? (
-              <path d="m9 5 10 7-10 7V5Z" fill="currentColor" />
-            ) : (
-              <path
-                d="M8 5v14M16 5v14"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            )}
-          </svg>
-          {paused ? 'Retomar movimento' : 'Pausar para ler'}
-        </button>
-      </div>
-      <div
-        className="review-wall-wrap"
-        data-paused={paused}
-        data-columns={columnCount}
-      >
-        <div className="review-wall" aria-hidden="true" inert>
-          {reviewColumns.map((items) => (
-            <div className="review-wall-column" key={items[0].name}>
-              <div className="review-wall-track">
-                <div className="review-wall-group">
-                  {items.map((item) => (
-                    <ReviewCard key={item.name} item={item} />
-                  ))}
+        <div className="reviews-layout">
+          <div className="google-summary">
+            <div className="google-wordmark" role="img" aria-label="Google">
+              <span>G</span>
+              <span>o</span>
+              <span>o</span>
+              <span>g</span>
+              <span>l</span>
+              <span>e</span>
+            </div>
+            <span className="google-place-label">Fritz · Joinville</span>
+            <div className="google-rating">
+              <strong>{googleReviews.rating}</strong>
+              <div>
+                <div
+                  className="google-stars"
+                  role="img"
+                  aria-label="5 de 5 estrelas"
+                >
+                  <span aria-hidden="true">★★★★★</span>
                 </div>
+                <span>{googleReviews.count} avaliações no Google</span>
               </div>
             </div>
-          ))}
+            <a
+              className="google-action"
+              href={maps}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Ver no Google</span>
+              <span className="google-action-icon">
+                <Star size={18} />
+              </span>
+            </a>
+            <a
+              className="google-all"
+              href={directions}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Avaliar o Fritz <Navigation size={15} />
+            </a>
+          </div>
+          <section
+            className="reviews-reader"
+            aria-roledescription="carrossel"
+            aria-label="Avaliações reais de clientes"
+          >
+            {/* biome-ignore lint/a11y/useSemanticElements: Named scroll viewport is nested within the carousel section. */}
+            <div
+              className="reviews-window"
+              role="region"
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard navigation is required for this scrollable carousel.
+              tabIndex={0}
+              ref={viewport}
+              onKeyDown={keyboard}
+              onScroll={(event) => {
+                if (step.current)
+                  setActive(
+                    Math.round(event.currentTarget.scrollLeft / step.current),
+                  );
+              }}
+              aria-label="Avaliações. Use as setas do teclado ou deslize para navegar."
+            >
+              {reviews.map((review) => (
+                <article className="review-note" key={review.author}>
+                  <header className="review-note-header">
+                    <Image
+                      className="review-person review-avatar"
+                      src={review.photo}
+                      alt={`Foto de ${review.author} no Google`}
+                      width={44}
+                      height={44}
+                    />
+                    <div>
+                      <h3>{review.author}</h3>
+                      <span>Avaliação no Google</span>
+                    </div>
+                    <GoogleMark size={22} />
+                  </header>
+                  <span
+                    className="review-stars"
+                    role="img"
+                    aria-label={`${review.rating} de 5 estrelas`}
+                  >
+                    ★★★★★
+                  </span>
+                  <p>
+                    {review.text}
+                    {review.excerpt ? '…' : ''}
+                  </p>
+                  <a
+                    className="review-note-source"
+                    href={review.profile}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Ver a avaliação de ${review.author} na fonte`}
+                  >
+                    <span>Ver avaliação na fonte</span>
+                    <ArrowUpRight size={17} />
+                  </a>
+                </article>
+              ))}
+            </div>
+            <div className="reviews-navigation">
+              <button
+                type="button"
+                onClick={() => go(active - 1)}
+                disabled={active === 0}
+                aria-label="Avaliação anterior"
+              >
+                <ArrowLeft size={19} />
+              </button>
+              <progress
+                className="reviews-progress"
+                value={Math.min(active, last) + 1}
+                max={last + 1}
+                aria-label="Posição nas avaliações"
+                aria-valuetext={`Grupo ${Math.min(active, last) + 1} de ${last + 1}`}
+              />
+              <button
+                type="button"
+                onClick={() => go(active + 1)}
+                disabled={active >= last}
+                aria-label="Próxima avaliação"
+              >
+                <ArrowRight size={19} />
+              </button>
+            </div>
+            <p className="google-sr" aria-live="polite">
+              Grupo {active + 1} de {last + 1}
+            </p>
+          </section>
         </div>
-        <ul
-          className="review-reading-list"
-          aria-label="Avaliações de clientes do Fritz"
-        >
-          {googleReviews.items.map((item) => (
-            <li key={item.name}>
-              <ReviewCard item={item} linked />
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="review-wall-actions">
-        <p>
-          {googleReviews.rating} de 5 · {googleReviews.count} avaliações no{' '}
-          <GoogleWord />.
-        </p>
-        <a
-          className="pill-link review-google-cta"
-          href={googleReviews.reviewUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Deixar uma avaliação no Google — abrir em nova aba"
-        >
-          <GoogleIcon className="review-google-cta-mark" />
-          <HoverLabel variant="primary">Deixar uma avaliação</HoverLabel>
-        </a>
       </div>
     </section>
   );
 }
+
+import './testimonials.css';

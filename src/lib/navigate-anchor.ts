@@ -1,58 +1,41 @@
 import { focusAnchor } from './focus-anchor';
-import { mediaQueries, prefersReducedMotion } from './media-queries';
 
-/** Ancora a navegação no fluxo do documento, mesmo quando o card está sticky. */
 export function navigateAnchor(
   hash: string,
   updateHistory = true,
   behavior: ScrollBehavior = 'smooth',
 ) {
-  let target: HTMLElement | null;
+  if (!hash.startsWith('#')) return false;
+  let id: string;
   try {
-    target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    id = decodeURIComponent(hash.slice(1));
   } catch {
     return false;
   }
-  if (!hash.startsWith('#') || !target) return false;
-
-  const mobilePosition = target.dataset.scrollMobile;
-  const scrollPosition = target.dataset.scrollPosition;
-  const position = scrollPosition
-    ? document.getElementById(scrollPosition)
-    : mobilePosition
-      ? window.matchMedia(mediaQueries.mobile).matches
-        ? document.getElementById(mobilePosition)
-        : target
-            .closest('.environment-group')
-            ?.querySelector<HTMLElement>(':scope > .environment-position')
+  const target = document.getElementById(id);
+  if (!target) return false;
+  const anchor =
+    id === 'como-funciona'
+      ? target.closest<HTMLElement>('.process-region') || target
       : target;
-  if (!position) return false;
-
-  if (updateHistory && location.hash !== hash) {
-    const oldURL = location.href;
-    history.pushState(history.state, '', hash);
-    window.dispatchEvent(
-      new HashChangeEvent('hashchange', { oldURL, newURL: location.href }),
-    );
-  }
-  // Retira o foco do link de origem antes de calcular a posição de chegada.
-  focusAnchor(hash);
-  const header = document.querySelector<HTMLElement>('.site-header');
-  const headerHeight = header?.offsetHeight ?? 67;
-  // Alinha o conteúdo, compensando o respiro que a própria seção já possui.
-  const sectionPadding =
-    Number.parseFloat(getComputedStyle(position).paddingTop) || 0;
-  const top = Math.max(
-    0,
-    position.getBoundingClientRect().top +
-      scrollY +
-      sectionPadding -
-      headerHeight -
-      20,
+  const header = document.querySelector<HTMLElement>('.header');
+  const offset = Math.max(
+    header?.offsetHeight || 0,
+    (header?.querySelector('.header-status')?.getBoundingClientRect().bottom ||
+      0) + 8,
   );
+  const top =
+    id === 'inicio' || id === 'conteudo'
+      ? 0
+      : Math.max(0, scrollY + anchor.getBoundingClientRect().top - offset);
+  if (updateHistory && location.hash !== hash)
+    history.pushState(history.state, '', hash);
+  focusAnchor(hash);
   window.scrollTo({
     top,
-    behavior: prefersReducedMotion() ? 'instant' : behavior,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'instant'
+      : behavior,
   });
   return true;
 }

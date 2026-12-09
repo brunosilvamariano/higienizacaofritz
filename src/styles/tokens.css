@@ -1,154 +1,40 @@
 :root {
-  --palette-ice: #f2f7ff;
-  --paper: var(--palette-ice);
-  --white: #ffffff;
-  --brand: #2563eb;
-  --brand-hover: #1d4ed8;
-  --whatsapp: #25d366;
-  --brand-logo: var(--brand);
-  --brand-deep: var(--ink);
-  --mist: #eaf2ff;
-  --sand: #edf4ff;
-  --blue-soft: #dbeafe;
-  --blue-panel: #cfe2ff;
-  --sand-panel: #dceaff;
-  --blue-panel-strong: #bfd8ff;
-  --blue-gray: #e6f0ff;
-  --blue-gray-panel: #cbdfff;
-  --stone: #f0f6ff;
-  --stone-panel: #dceaff;
-  --steel: #d6e7ff;
-  --steel-panel: #bcd7fa;
-  --midnight: #173b72;
-  --midnight-panel: #12305e;
-  --amber: var(--blue-panel-strong);
-  --amber-text: var(--brand);
-  --home-timeline-color: var(--blue-panel-strong);
-  --accent-text: var(--ink);
-  --taupe: var(--sand);
-  --taupe-text: var(--ink);
-  --copper-deep: var(--ink);
-  --on-dark-muted: #d4e3fa;
-  --ink: #102747;
-  --copper: var(--brand);
-  --muted: #4b607c;
-  --line: #10274726;
-  --line-on-dark: #d4e3fa3d;
-  --gutter: clamp(20px, 5vw, 96px);
-  --section-space: clamp(72px, 10vw, 160px);
+  --paper: #f7f8fa;
+  --white: #fff;
+  --ink: #253342;
+  --muted: #5f6b78;
+  --blue: #2854d7;
+  --brand: var(--blue);
+  --brand-hover: #244bcc;
+  --coral: #5a86e8;
+  --line: #e2e6ec;
+  --shadow: 0 28px 45px -28px #263d6252, 0 5px 14px -9px #263d6220;
+  --radius: 30px;
+  --cotton: var(--paper);
+  --oat: #edf2fc;
+  --sage: var(--coral);
+  --persimmon: var(--coral);
+  --charcoal: var(--ink);
+  --sage-ink: var(--blue);
+  --terracotta-ink: var(--blue);
+  --copper: var(--blue);
+  --taupe: #edf2fc;
+  --accent-text: var(--blue);
   --header-height: 84px;
-  --radius: 20px;
-  --surface: var(--mist);
-  /* Camadas globais. Empilhamentos internos de seção usam valores locais. */
-  --z-content: 1;
   --z-header: 30;
   --z-floating: 35;
   --z-consent: 80;
-  --z-page-transition: 90;
-  --z-skip-link: 100;
-}
-
-:root {
-  --heading-large: clamp(60px, -3.107px + 16.8285vw, 320px);
-  --heading-section: clamp(44px, 23.611px + 5.4369vw, 128px);
-  --heading-medium: clamp(32px, 19.379px + 3.3657vw, 84px);
-  --heading-small: clamp(28px, 24.602px + 0.9061vw, 42px);
-  --section-space: 150px;
-  --gutter: 5%;
-}
-@media (max-width: 991px) {
-  :root {
-    --section-space: 100px;
-  }
-}
-@media (max-width: 767px) {
-  :root {
-    --section-space: 80px;
-  }
-}
-@media (max-width: 479px) {
-  :root {
-    --section-space: 64px;
-  }
-}
-
-/* Escala compartilhada de conteúdo: referências externas preservam estes papéis. */
-:root {
-  --type-section-title: clamp(30px, 3.6vw, 52px);
-  --type-card-title: clamp(22px, 1.75vw, 26px);
-  --type-banner-title: clamp(30px, 4.2vw, 60px);
-  --type-hero-wordmark: clamp(32px, 11.5vw, 220px);
-  --type-hero-title: clamp(40px, 6vw, 96px);
-  --type-heading-weight: 500;
-  --type-body: clamp(16px, 1.2vw, 18px);
-  --type-eyebrow: 12px;
-  --type-action-compact: 14px;
-  --type-heading-leading: 1.15;
-  --type-body-leading: 1.6;
-  --card-copy-gap: 24px;
-  --card-title-gap: 12px;
-}
-@media (max-width: 359px) {
-  :root {
-    --type-banner-title: 30px;
-  }
-}
-@media (max-width: 767px) {
-  :root {
-    --type-hero-title: clamp(34px, 9vw, 52px);
-    --card-copy-gap: 20px;
-  }
-}
-
-/* Identidade Fritz: home e Servicos. */
-:root {
-  --palette-ice: var(--fritz-ice);
-  --paper: var(--fritz-ice);
-  --white: var(--fritz-porcelain);
-  --ink: var(--fritz-ink);
-  --muted: var(--fritz-muted);
-  --brand: var(--fritz-cobalt);
-  --brand-hover: var(--fritz-cobalt-hover);
-  --line: var(--fritz-line);
-  --mist: var(--fritz-fog);
-  --surface: var(--fritz-fog);
-  --midnight: var(--fritz-ink);
-  --on-dark-muted: var(--fritz-on-dark);
-  --fritz-cobalt: #0047ab;
-  --fritz-cobalt-hover: #003c91;
-  --fritz-ice: #f1f5f8;
-  --fritz-porcelain: #ffffff;
-  --fritz-fog: #e7eef4;
-  --fritz-air: #dce8f3;
-  --fritz-ink: #20272c;
-  --fritz-muted: #58646e;
-  --fritz-line: #d6dfe6;
-  --fritz-blue: #326fac;
-  --fritz-green: #77b14a;
-  --fritz-green-soft: #e8efdf;
-  --fritz-green-light: #bfdb9d;
-  --fritz-on-dark: #e0e7ed;
-  --fritz-gallery-paper: #f7f7f2;
-  --fritz-shadow-control: 0 5px 14px -8px rgb(22 39 55 / 24%);
-  --fritz-shadow-card: 0 8px 24px -20px rgb(22 39 55 / 20%);
-  --fritz-shadow-card-hover: 0 16px 32px -22px rgb(22 39 55 / 24%);
-  --home-color-hero-cobalt: var(--fritz-cobalt);
-  --home-color-hero-cobalt-hover: var(--fritz-cobalt-hover);
-  --home-color-hero-shadow: #222222;
-  --home-color-canvas: var(--fritz-ice);
-  --home-color-surface: var(--fritz-porcelain);
-  --home-color-fog: var(--fritz-fog);
-  --home-color-air: var(--fritz-air);
-  --home-color-action: var(--fritz-cobalt);
-  --home-color-action-hover: var(--fritz-cobalt-hover);
-  --home-color-title-lead: var(--fritz-cobalt);
-  --home-color-title-end: var(--fritz-blue);
-  --home-color-ink: var(--fritz-ink);
-  --home-color-muted: var(--fritz-muted);
-  --home-color-line: var(--fritz-line);
-  --home-color-charcoal: var(--fritz-ink);
-  --home-color-on-charcoal: var(--fritz-on-dark);
-  --home-color-contact-start: #eef3f7;
-  --home-color-contact-seam: #e9eff4;
-  --home-color-contact-end: var(--fritz-ice);
+  --type-body: 1rem;
+  --type-small: 0.875rem;
+  --type-label: 0.875rem;
+  --type-hero: clamp(2.5rem, 1.9rem + 2.3vw, 4.5rem);
+  --type-section: clamp(2.25rem, 1.8rem + 1.7vw, 3.5rem);
+  --type-card: clamp(1.5rem, 1.35rem + 0.5vw, 1.875rem);
+  --type-marquee: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+  --weight-body: 400;
+  --weight-heading: 600;
+  --weight-action: 600;
+  --leading-body: 1.7;
+  --leading-heading: 1.16;
+  --tracking-heading: -0.04em;
 }

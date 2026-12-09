@@ -6,6 +6,7 @@ const { routes } = loadTs('src/config/routes.ts');
 test('redirecionamentos antigos apontam para páginas existentes do Fritz', () => {
   const paths = new Set(routes.map((r) => r.path));
   const expectedSources = [
+    '/servicos',
     '/sobre',
     '/projetos/:path*',
     '/contato',
@@ -35,8 +36,15 @@ test('rotas canônicas não mantêm o nicho antigo e não se repetem', () => {
     );
 });
 
-test('a página de serviços é canônica e não é capturada por redirects antigos', () => {
-  assert.ok(routes.some((route) => route.path === '/servicos'));
+test('o site tem uma única página e serviços aponta para sua seção', () => {
+  assert.deepEqual(
+    Array.from(routes, (route) => route.path),
+    ['/'],
+  );
+  assert.equal(
+    legacyRedirects.find((route) => route.source === '/servicos').destination,
+    '/#servicos',
+  );
   const canonicalPaths = new Set(routes.map((route) => route.path));
   for (const redirect of legacyRedirects) {
     assert.ok(!canonicalPaths.has(redirect.source), redirect.source);

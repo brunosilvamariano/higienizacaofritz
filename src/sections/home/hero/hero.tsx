@@ -1,57 +1,67 @@
 import Image from 'next/image';
-import professional from '@/assets/images/pages/home/about-fritz/profissional.webp';
-import { RoundLink } from '@/components/ui/round-link';
+import { Layers3 } from '@/components/ui/icons';
+import WhatsAppIcon from '@/components/ui/icons';
 import { whatsappUrl } from '@/config/contact';
+const contactUrl = whatsappUrl();
+import { HERO_PORTRAIT } from '@/components/ui/portrait';
+import LoopMarquee from '@/components/ui/loop-marquee';
 import { heroContent } from './hero.content';
-import { HeroEntrance } from './hero-entrance';
-import './hero.css';
 
 export function Hero() {
   return (
-    <section className="hero tw:relative" aria-labelledby="hero-title">
-      <HeroEntrance />
-      <div className="hero-scene tw:absolute tw:inset-0" aria-hidden="true">
-        <div className="hero-wordmark">Higienização</div>
-        <div className="hero-portrait">
+    <section id="inicio" className="hero shell">
+      <div className="hero-copy">
+        <p className="eyebrow hero-enter">
+          <span className="status-dot" /> HIGIENIZAÇÃO DE ESTOFADOS
+        </p>
+        <div className="hero-lockup hero-enter">
+          <h1>
+            Higienização Fritz:
+            <br /> <em>um cuidado especial</em>
+            <br /> para a sua casa.
+          </h1>
+          <p className="hero-description">{heroContent.description}</p>
+        </div>
+        <div className="hero-actions hero-enter">
+          <a className="button primary" href={contactUrl}>
+            Solicitar orçamento{' '}
+            <span>
+              <WhatsAppIcon size={18} />
+            </span>
+          </a>
+          <a className="services-discovery" href="#servicos">
+            <span>Conheça os serviços</span>
+            <span className="services-discovery-icon" aria-hidden="true">
+              <Layers3 size={18} strokeWidth={1.5} />
+            </span>
+          </a>
+        </div>
+      </div>
+      <div className="hero-visual">
+        <div className="hero-person">
           <Image
-            src={professional}
-            alt=""
-            loading="eager"
-            fetchPriority="high"
-            sizes="(max-width: 767px) 100vw, (max-width: 1199px) 70vw, 760px"
+            src={HERO_PORTRAIT.src}
+            alt="Fritz, especialista em higienização e impermeabilização"
+            fill
+            sizes="(max-width: 767px) 100vw, 50vw"
+            priority
           />
         </div>
       </div>
-      <div className="hero-content tw:relative tw:grid">
-        <h1 id="hero-title">
-          {heroContent.title.map((line) => (
-            <span className="hero-title-line" key={line}>
-              {line}{' '}
-            </span>
-          ))}
-          <span className="tw:sr-only">
-            {' '}
-            Higienização de estofados em Joinville e região.
-          </span>
-        </h1>
-        <div className="hero-aside">
-          <p className="hero-description">{heroContent.description}</p>
-          <div className="hero-action-mask">
-            <div className="hero-action">
-              <RoundLink
-                icon="whatsapp"
-                href={whatsappUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Solicitar orçamento pelo WhatsApp — abrir em nova aba"
-                data-track-contact="hero orçamento"
-              >
-                {heroContent.cta}
-              </RoundLink>
-            </div>
-          </div>
-        </div>
-      </div>
+      <LoopMarquee
+        className="hero-marquee"
+        decorative
+        items={[
+          'Higienização',
+          'Estofados',
+          'Colchões',
+          'Tapetes',
+          'Impermeabilização',
+          'Joinville e região',
+        ]}
+      />
     </section>
   );
 }
+
+import './hero.css';

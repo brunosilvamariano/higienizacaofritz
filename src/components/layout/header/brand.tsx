@@ -21,3 +21,5 @@ export function Brand() {
     </a>
   );
 }
+
+import './brand.css';

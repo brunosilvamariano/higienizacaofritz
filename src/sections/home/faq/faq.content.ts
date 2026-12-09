@@ -9,30 +9,24 @@ export const faqItems = [
   },
   {
     id: 'atendimento',
-    question: 'Onde o Fritz atende?',
+    question: 'O Fritz atende na minha cidade?',
     answer: `${serviceAreaNames.slice(0, -1).join(', ')} e ${serviceAreaNames.at(-1)}. Informe seu bairro para consultar a disponibilidade de atendimento.`,
   },
   {
     id: 'tecido',
-    question: 'Qual serviço é indicado para meu estofado?',
+    question: 'Como saber qual serviço é indicado?',
     answer:
-      'Envie fotos e conte o que deseja limpar ou proteger. Se souber o tipo de tecido, inclua essa informação. O Fritz orienta a escolha entre higienização e impermeabilização.',
-  },
-  {
-    id: 'impermeabilizacao',
-    question: 'Posso impermeabilizar meu estofado?',
-    answer:
-      'A indicação depende do tecido. Envie fotos e as informações do fabricante, se disponíveis, para consultar a aplicação e os cuidados necessários antes de agendar.',
+      'Envie fotos, o tipo de tecido e as informações do fabricante, se disponíveis. O Fritz orienta entre higienização e impermeabilização, conforme a indicação e os cuidados de cada material.',
   },
   {
     id: 'cuidados',
-    question: 'Quais são os cuidados após o atendimento?',
+    question: 'Como cuidar após o serviço?',
     answer:
       'Siga as orientações de ventilação, conservação e retorno ao uso fornecidas no atendimento. Se ficar com alguma dúvida, converse com o Fritz antes de utilizar o estofado.',
   },
   {
     id: 'secagem',
-    question: 'Quando posso voltar a usar o estofado?',
+    question: 'Quando posso usar o estofado?',
     answer:
       'Não há um prazo único para todos os tecidos e serviços. Antes de voltar a usar, siga a orientação de secagem recebida no atendimento. Se houver dúvida, confirme pelo WhatsApp.',
   },

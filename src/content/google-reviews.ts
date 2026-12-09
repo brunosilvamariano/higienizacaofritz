@@ -20,7 +20,6 @@ import reviewer18 from '@/assets/images/shared/fritz/google-reviews/carla-morant
 import reviewer19 from '@/assets/images/shared/fritz/google-reviews/kate-susan-frankowiak.webp';
 
 export const googleReviews = {
-  profileName: 'Higienização e Impermeabilização Fritz',
   rating: '5,0',
   count: 291,
   checkedAt: '16/10/2026',
@@ -37,8 +36,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/113089659287269548207/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT2tWTWVtNHRNVlJwUWsxS2NVWkpXV2w2U1U5bGExRRAB',
     },
     {
       name: 'Bia Marina',
@@ -47,8 +44,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/107311281463588243509/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT21WNlpqWnhlbDlETVRjeU56QklRUzFaUjFkeGVHYxAB',
     },
     {
       name: 'Ketti Pars',
@@ -57,8 +52,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/109811868611662659037/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT2pOMlowWTNabVl0ZG00ME9IaHRZM3AxVjA0M0xXYxAB',
     },
     {
       name: 'Anne Karoline',
@@ -67,8 +60,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/101388882822917666008/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT2xsVVRYbFhORlEwZVhGRFltMDRSRWhyWHprMmMyYxAB',
     },
     {
       name: 'Aline Grasso',
@@ -77,8 +68,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/108130488889070730570/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT25nMlVXa3pNVEptVjFRMVQwdG5WQzFvTVRac1RHYxAB',
     },
     {
       name: 'Bruna Sena',
@@ -87,8 +76,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/105015398085992220498/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT2xkblkzaFNOMXBKTFY5eVJGRmpaVTVhWDBWa1ZsRRAB',
     },
     {
       name: 'Fernanda Almeida',
@@ -97,8 +84,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/111042481565476517886/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT2toWWFGbEhOV3gxZFc1R2NETmxVMnd6UlRsV2EzYxAB',
     },
     {
       name: 'Thays Leal',
@@ -107,8 +92,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/105085449511163122408/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT25RNGQwVXdaazV0WjNoUWQwWjFibGhSU1Y5TFZtYxAB',
     },
     {
       name: 'Andrey Eduardo',
@@ -117,8 +100,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/106761727875842005597/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT2xkVmRUQXRhR1ZWYVdZd05FcEdVWGhyUzBSSlEwRRAB',
     },
     {
       name: 'Vera R',
@@ -127,8 +108,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/114502203980078275041/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT25Ob1ltWnpSazAyTUZWc1FVdEZRVFYxYW05YVpXYxAB',
     },
     {
       name: 'Lilia Rios',
@@ -137,8 +116,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/107429456720403155693/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT2taRk16Rm5kblJEU201U2JHSkpWbEZvVmtjdGJWRRAB',
     },
     {
       name: 'Jaqueline de Picoli',
@@ -147,7 +124,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/110182774265654566930/reviews?hl=pt-BR',
-      reviewId: 'ChdDSUhNMG9nS0VJQ0FnSURKOVl2N29nRRAB',
     },
     {
       name: 'Rubia Alessandra Silva Quito',
@@ -156,8 +132,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/100085353407534965845/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT210d01ISmliM000VkRWelUxQnpTVlJHVldndFluYxAB',
     },
     {
       name: 'CamiJoias',
@@ -166,8 +140,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/117266095279179130512/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT2pOWmNFRnlSa1JsZDNKeWQydFlkbkZSYlVKbVNrRRAB',
     },
     {
       name: 'Caroline Gros',
@@ -176,8 +148,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/102932686851783139172/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT2pKWmFXRnVOblZqWDBSclVVSm9RMU5MYmpWNU5rRRAB',
     },
     {
       name: 'Priscila Lopes',
@@ -186,8 +156,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/100826158435422541556/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT2pORmIzUmFkSGRzU0V0T01YWmxUME01TVVJM1ZFRRAB',
     },
     {
       name: 'Marina Rupp',
@@ -196,7 +164,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/111781075634283238054/reviews?hl=pt-BR',
-      reviewId: 'ChZDSUhNMG9nS0VJQ0FnSUNsMnRIM1RREAE',
     },
     {
       name: 'Cris Witt',
@@ -205,8 +172,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/109988946307287034479/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT2kxdmVtNWFOMHQwWldGMVUweEhVakZmWW1wMVpIYxAB',
     },
     {
       name: 'Carla Morante',
@@ -215,8 +180,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/114022339151772051831/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT2xwcWQzcG1hMGswUVdadlRqVmtUR1oxTjJ0UmRHYxAB',
     },
     {
       name: 'Kate Susan Frankowiak',
@@ -225,8 +188,6 @@ export const googleReviews = {
       excerpt: true,
       profile:
         'https://www.google.com/maps/contrib/117319791883112300868/reviews?hl=pt-BR',
-      reviewId:
-        'Ci9DQUlRQUNvZENodHljRjlvT21SV1drSlhWVkYwYTNOR1VtSlJVa3hXWjNCMVJsRRAB',
     },
   ],
 } as const;

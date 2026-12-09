@@ -1,3 +1,4 @@
+import { serviceCatalog } from '@/sections/home/services/services.content';
 import { site } from '@/config/site';
 import { contact } from '@/config/contact';
 import socialImage from '@/assets/images/shared/fritz/social-share.jpg';
@@ -25,12 +26,7 @@ export function BusinessSchema() {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Serviços Fritz',
-      itemListElement: [
-        'Higienização de estofados',
-        'Higienização de colchões',
-        'Higienização de tapetes',
-        'Impermeabilização de estofados',
-      ].map((name) => ({
+      itemListElement: serviceCatalog.map((name) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name },
       })),

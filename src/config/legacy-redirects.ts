@@ -1,9 +1,10 @@
 /** URLs antigas encaminham para os conteúdos atuais do Fritz. */
 export const legacyRedirects = [
+  { source: '/servicos', destination: '/#servicos', permanent: true },
   { source: '/sobre', destination: '/#sobre-a-fritz', permanent: true },
   {
     source: '/projetos/:path*',
-    destination: '/servicos',
+    destination: '/#servicos',
     permanent: true,
   },
   { source: '/contato', destination: '/#contato', permanent: true },

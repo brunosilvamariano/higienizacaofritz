@@ -1,127 +1,477 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: Reference cascade and responsive states are preserved. */
+/* biome-ignore-all lint/complexity/noImportantStyles: Reference geometry compensates Next Image fill styles. */
 .contact {
+  min-height: 510px;
+  border-radius: 36px;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  padding: 65px max(40px, 50vw - 616px);
+  display: grid;
   position: relative;
-  padding: 0 max(var(--gutter), calc((100% - var(--content-max-width)) / 2));
-  margin-bottom: 0;
+  overflow: hidden;
 }
-.contact {
-  --contact-seam-blue: var(--home-color-contact-seam);
+.contact .eyebrow {
+  font-size: 10px;
 }
-main.page-content.home-palette.home-refined > .contact {
-  background:
-    radial-gradient(
-      ellipse 80% 110% at 95% 0%,
-      rgb(0 71 171 / 10%),
-      rgb(0 71 171 / 3%) 48%,
-      transparent 80%
-    ),
-    radial-gradient(
-      ellipse 45% 85% at 0% 100%,
-      rgb(119 177 74 / 5%),
-      transparent 85%
-    ),
-    linear-gradient(
-      180deg,
-      var(--home-color-contact-start),
-      var(--contact-seam-blue)
-    );
+.contact h2 {
+  font-size: clamp(36px, 3.8vw, 56px);
 }
-body:has(main.page-content > .contact) .footer-backdrop {
-  --contact-seam-blue: var(--home-color-contact-seam);
-  background: linear-gradient(
-    180deg,
-    var(--contact-seam-blue),
-    var(--home-color-contact-end)
-  );
+.contact h2 em {
+  display: inline-block;
 }
-.contact:focus {
-  outline: none;
+@media (width>=1600px) {
+  .contact {
+    padding-inline: 100px;
+  }
 }
-.contact-panel {
-  padding: clamp(28px, 4.5vw, 64px) clamp(24px, 5vw, 72px) 0;
-  color: var(--white);
+@media (width<=1100px) {
+  .contact {
+    padding-inline: 45px;
+  }
 }
-.contact-composition {
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: clamp(40px, 6vw, 88px);
-  padding-bottom: clamp(32px, 4vw, 56px);
+@media (width<=1100px) {
+  .contact h2 {
+    font-size: 44px;
+  }
 }
-main.page-content > .contact .section-eyebrow {
-  color: var(--white);
-  margin-bottom: 24px;
+@media (width<=767px) {
+  .contact {
+    border-radius: 28px;
+    grid-template-columns: 1fr;
+    padding: 45px 25px 25px;
+  }
 }
-.contact-introduction h2 {
-  max-width: 17ch;
+@media (width<=767px) {
+  .contact .eyebrow {
+    margin-bottom: 22px;
+    font-size: 8px;
+  }
+}
+@media (width<=767px) {
+  .contact h2 {
+    font-size: 36px;
+  }
+}
+@media (width<=767px) {
+  .contact h2 em {
+    display: inline;
+  }
+}
+@media (width<=359px) {
+  .contact h2 {
+    font-size: 32px;
+  }
+}
+@media (width>=768px) and (width<=991px) {
+  .contact h2 {
+    font-size: 39px;
+  }
+}
+.contact.contact-centered {
+  text-align: center;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  min-height: 680px;
+  border-radius: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-inline: 0;
+  padding: 120px 32px;
+  display: flex;
+  overflow: hidden;
+}
+.contact.contact-centered:before {
+  content: '';
+  z-index: 1;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+.contact.contact-centered:after {
+  content: none;
+}
+.contact.contact-centered .parallax-frame {
+  z-index: auto;
+  isolation: auto;
+  width: auto;
+  height: auto;
+  border-radius: 0;
   margin: 0;
-  color: var(--white);
-  font-size: var(--type-banner-title);
-  line-height: var(--type-heading-leading);
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+  position: absolute;
+  inset: 0;
 }
-.contact-guidance {
-  max-width: 30ch;
+.contact.contact-centered .parallax-frame:after {
+  content: none;
+}
+.contact.contact-centered .parallax-caption {
+  z-index: 2;
+  bottom: 26px;
+  left: 28px;
+}
+.contact-centered-inner {
+  translate: 0 clamp(32px, 4vw, 76px);
+  z-index: 2;
+  flex-direction: column;
+  align-items: center;
+  max-width: 860px;
+  display: flex;
+  position: relative;
+}
+.contact-badge {
+  backdrop-filter: blur(10px);
+  border: 1px solid #f7f8fa38;
+  border-radius: 12px;
+  align-items: center;
+  gap: 9px;
   margin: 0 0 28px;
-  color: var(--on-dark-muted);
-  font-size: var(--type-body);
-  line-height: var(--type-body-leading);
-  text-wrap: pretty;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
 }
-.contact-cta {
-  --round-link-surface: var(--brand);
-  --round-link-ink: var(--white);
-  --round-link-hover-surface: var(--brand-hover);
-  max-width: 100%;
+.contact-badge-dot {
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
 }
-.contact-cta:focus-visible {
-  outline-color: var(--white);
+.contact.contact-centered h2 {
+  letter-spacing: -0.055em;
+  margin: 0;
+  font-size: clamp(44px, 5.4vw, 80px);
+  line-height: 1.02;
 }
-.contact-details {
-  gap: 20px;
-  padding-block: 22px;
-  border-top: 1px solid var(--line-on-dark);
-  color: var(--on-dark-muted);
-  font-size: 12px;
-  line-height: 1.5;
+.contact.contact-centered h2 em {
+  letter-spacing: -0.035em;
+  padding-right: 0.04em;
+  display: inline;
 }
-@media (max-width: 767px) {
-  .contact-composition {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    padding-bottom: 32px;
+.contact-lead {
+  max-width: 540px;
+  margin: 26px 0 0;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.contact-actions {
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 34px;
+  display: flex;
+}
+.contact-secondary {
+  backdrop-filter: blur(8px);
+  border: 1px solid #f7f8fa59;
+  border-radius: 99px;
+  align-items: center;
+  min-height: 55px;
+  padding: 0 24px;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+  display: inline-flex;
+}
+.contact-secondary:focus-visible {
+  outline-offset: 4px;
+  outline: 3px solid #f7f8fa;
+}
+@media (width<=767px) {
+  .contact.contact-centered {
+    border-radius: 0;
+    width: 100%;
+    min-height: 0;
+    padding: 80px 20px 96px;
   }
-  main.page-content > .contact .section-eyebrow {
-    margin-bottom: 20px;
+}
+@media (width<=767px) {
+  .contact-badge {
+    margin-bottom: 22px;
+    font-size: 12px;
   }
-  .contact-introduction h2 {
-    max-width: 17ch;
+}
+@media (width<=767px) {
+  .contact.contact-centered h2 {
+    font-size: clamp(38px, 11vw, 50px);
   }
-  .contact-guidance {
-    max-width: 34ch;
-    margin-bottom: 24px;
+}
+@media (width<=767px) {
+  .contact-lead {
+    margin-top: 20px;
+    font-size: 15px;
   }
-  .contact-details {
-    align-items: flex-start;
+}
+@media (width<=767px) {
+  .contact-actions {
     flex-direction: column;
-    gap: 6px;
-    padding-block: 18px;
+    align-items: stretch;
+    width: 100%;
+    max-width: 330px;
+    margin-top: 28px;
+  }
+}
+@media (width<=767px) {
+  .contact-secondary {
+    justify-content: center;
+    min-height: 52px;
+  }
+}
+@media (width<=767px) {
+  .contact.contact-centered .parallax-caption {
+    white-space: nowrap;
+    bottom: 22px;
+    left: 50%;
+    transform: translate(-50%);
+  }
+}
+.parallax-frame {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+.parallax-layer {
+  will-change: transform;
+  position: absolute;
+}
+.parallax-layer img {
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+.parallax-caption {
+  z-index: 1;
+  backdrop-filter: blur(10px);
+  border: 1px solid #f7f8fa38;
+  border-radius: 99px;
+  padding: 9px 15px;
+  font-size: 12px;
+  font-weight: 500;
+  position: absolute;
+}
+@media (width<=767px) {
+  .parallax-layer img {
+    object-position: 70% 50%;
+  }
+}
+@media (width<=767px) {
+  .parallax-caption {
     font-size: 11px;
   }
-  .contact-cta {
-    gap: 12px;
-    padding-left: 18px;
+}
+#contato .parallax-caption {
+  white-space: normal;
+  width: max-content;
+  max-width: calc(100% - 3rem);
+}
+@media (width<=767px) {
+  #contato .contact-actions {
+    max-width: 24rem;
   }
 }
-@media (max-width: 359px) {
-  .contact-panel {
-    padding-inline: 20px;
+@media (width<=767px) {
+  #contato .contact-badge {
+    text-align: left;
   }
-  .contact-cta {
-    gap: 10px;
-    min-height: 48px;
-    padding-left: 14px;
+}
+@media (width<=767px) {
+  #contato .contact-centered-inner {
+    text-align: center;
+    align-items: center;
+    width: 100%;
   }
-  .contact-cta .round-link-circle {
-    width: 34px;
-    height: 34px;
+}
+@media (width<=767px) {
+  #contato .contact-centered-inner > p,
+  #contato .contact-centered-inner h2 {
+    text-align: center;
   }
+}
+@media (width<=767px) {
+  #contato .contact-actions {
+    align-items: stretch;
+    margin-inline: auto;
+  }
+}
+@media (width<=767px) {
+  #contato .contact-secondary {
+    justify-content: center;
+  }
+}
+@media (width<=767px) {
+  #contato .contact-centered-inner h2 {
+    margin-inline: auto;
+  }
+}
+.contact-photos {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 541fr 596fr 548fr;
+}
+.contact-photo {
+  position: relative;
+  overflow: hidden;
+}
+#contato .contact-photo .parallax-layer img {
+  width: 100vw !important;
+  max-width: none;
+  object-position: 50% 0%;
+}
+#contato .contact-photo--care .parallax-layer img {
+  left: -32.107vw !important;
+  object-position: 50% calc(44px - 6vw);
+}
+#contato .contact-photo--equipment .parallax-layer img {
+  left: -67.478vw !important;
+  object-position: 50% calc(64px - 12vw);
+}
+@media (width>=768px) and (width<=1599px) {
+  #contato .contact-photo--equipment .parallax-layer img {
+    object-position: 50% 100%;
+  }
+}
+@media (width<=767px) {
+  .contact-photos {
+    display: block;
+  }
+  .contact-photo {
+    position: absolute;
+    inset: 0;
+  }
+  .contact-photo--cleaning,
+  .contact-photo--care {
+    display: none;
+  }
+  #contato .contact-centered-inner {
+    translate: 0 76px;
+  }
+  #contato .contact-photo--equipment .parallax-layer img {
+    height: calc(100% + 120px) !important;
+    top: -100px !important;
+    left: 0 !important;
+    width: 100% !important;
+    object-position: 100% 70%;
+  }
+}
+
+#contato :is(.contact-badge, .contact-centered-note, .parallax-caption) {
+  font-size: var(--type-small);
+  line-height: 1.6;
+}
+
+.contact {
+  background:
+    radial-gradient(ellipse at 85% 30%, #4d70df, transparent 60%),
+    linear-gradient(120deg, #244bc2, #345fd9);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.contact .eyebrow {
+  color: #e0e8ff;
+}
+
+.contact .status-dot {
+  background: #d8e8ff;
+  box-shadow: 0 0 0 4px #d8e8ff20;
+}
+
+.contact h2 em {
+  color: #d9e2ff;
+}
+
+.contact .button {
+  box-shadow:
+    7px 9px 20px #10256845,
+    -4px -4px 12px #ffffff12,
+    inset 0 1px 0 #fff;
+}
+
+.contact .button:focus-visible {
+  outline-color: #fff;
+}
+
+@media (hover: hover) {
+  .contact .button:hover {
+    box-shadow:
+      8px 12px 23px #10256855,
+      -4px -4px 12px #ffffff12,
+      inset 0 1px 0 #fff;
+  }
+}
+
+.contact .eyebrow:before {
+  background: #dce6ff;
+}
+
+.contact.contact-centered {
+  background: #0a1230;
+  box-shadow: none;
+  color: #fff;
+}
+
+.contact.contact-centered:before {
+  background:
+    radial-gradient(
+      42% 65% at 50% 62%,
+      #0a123066 0,
+      #0a123040 55%,
+      #0a12301a 100%
+    ),
+    linear-gradient(180deg, #0a123059, #0a123080);
+}
+
+.contact.contact-centered .parallax-frame {
+  box-shadow: none;
+}
+
+.contact-badge {
+  border-color: #ffffff38;
+  background: #ffffff1f;
+  color: #eef3ff;
+}
+
+.contact-badge-dot {
+  background: #7ee2a8;
+  box-shadow: 0 0 0 4px #7ee2a826;
+}
+
+.contact.contact-centered h2 {
+  color: #fff;
+  text-shadow: 0 4px 30px #0a123066;
+}
+
+.contact.contact-centered h2 em {
+  color: #b9ceff;
+}
+
+.contact-period {
+  color: #b8d4ff;
+}
+
+.contact-lead {
+  color: #e2e9ff;
+}
+
+.contact-secondary {
+  border-color: #ffffff59;
+  background: #ffffff14;
+  color: #fff;
+}
+
+.contact-secondary:hover {
+  background: #ffffff29;
+  border-color: #ffffffa6;
+}
+
+.contact-secondary:focus-visible {
+  outline-color: #fff;
+}
+
+.parallax-caption {
+  border-color: #ffffff38;
+  background: #ffffff1f;
+  color: #fff;
 }

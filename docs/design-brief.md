@@ -1,0 +1,85 @@
+# Fritz — correção e limpeza
+
+Referência de layout, fontes, dimensões, responsividade e interatividade: https://psicologaflaviaoliveira.vercel.app/. Somente as cores continuam vindo de https://andressapsi.vercel.app/. Página única com conteúdo, contato, imagens e avaliações reais da Fritz.
+
+Correções: ícones centralizados sem recorte; fundos contínuos de seção; mesmos containers e espaçamentos do site publicado. Consolidar o CSS por seção e retirar camadas corretivas e variantes antigas. Preservar menu, âncoras, imagem em viagem, faixas, processo por rolagem, carrossel manual, FAQ e consentimento. Inter e Courgette locais com OFL; nenhuma fonte alternativa será mantida.
+
+A limpeza segue a cadeia real de imports das entradas Next, dos testes de funções ativas e das configurações. Eliminar documentação histórica de outros projetos, seções desativadas, mídias, fontes, scripts e estilos sem consumidor. A estrutura completa existente e planejada está em estrutura-limpeza.txt; a árvore final será atualizada após a verificação.
+
+## Validação da correção
+
+Ícones verificados no navegador: SVGs de 58 px centralizados em círculos de 144 px, com 43 px em cada eixo, sem recorte. Processo com fundo contínuo e quatro colunas no desktop, conforme a referência publicada. Menu, fechamento ao navegar, FAQ exclusivo e carrossel manual/por teclado conferidos. Larguras 320, 390, 768 e 1440 px sem rolagem horizontal. Nenhuma imagem quebrada nem erro de console na conferência final.
+
+A limpeza removeu 215 arquivos sem consumidor da aplicação, documentação, scripts e mídia. Formulário e mapa desativados foram eliminados junto com seus testes específicos; os 26 testes das funcionalidades mantidas passaram. A auditoria HTTP confirmou página única, âncoras, contato, sitemap e redirecionamento de /servicos. Caches antigos e backups locais também foram descartados, preservando apenas os diretórios de saída usados pelos servidores/validação atuais.
+
+## Ajustes solicitados nas imagens e contatos
+
+Usar os PNGs hero.png e about.png enviados por Bruno, convertidos para WebP com transparência e sem margens vazias. Separar as fotos e manter o efeito de viagem com coordenadas de rosto próprias. Limpar apenas legendas, controles de vídeo e sobreposições da montagem content.jpg com a ferramenta integrada de edição de imagens; preservar as três cenas. Prompt: remover textos e controles sobrepostos, mantendo identidade, pessoas, roupas e ferramentas. Arquivos finais em src/assets/images/pages/home/hero/hero.webp, home/about-fritz/about.webp e home/hero/desktop.webp. Uniformizar header/status e CTAs, restaurar crédito textual com link para Bruno Mariano, usar botão flutuante circular verde WhatsApp e ícones sociais centralizados. Faixa de atendimento alimentada pelas sete cidades reais já cadastradas.
+
+## Refinamento de enquadramento e rodapé
+
+Reduzir o hero em aproximadamente 8%, usar o novo about.png enviado (com o rosto acima do painel, como na referência), refinar os círculos sociais com acabamento discreto e foco acessível. Manter a altura do contato e preservar cabeças: reduzir a sobra de paralaxe e ancorar a imagem no topo. Aumentar o contraste do lettering Fritz no rodapé; crédito com marca original do Bruno, coração e nome, conforme captura enviada.
+
+Contato: seguir rigorosamente o layout publicado da Flávia. Imagem ao fundo em toda a seção, conteúdo e ações centralizados sobre a imagem; nenhuma coluna lateral ou faixa fotográfica separada no celular. Manter 680 px mínimos no desktop e os espaçamentos responsivos originais. Ajustar somente o enquadramento da imagem.
+
+## Fotos dos serviços e uniformidade do rodapé
+
+Substituir ícones dos três círculos por fotografias já existentes no projeto, convertidas para WebP, sem geração de imagens. Preservar cards e interações. Rodapé com texto neutro uniforme, mesmos alinhamentos da referência Flávia, lettering suave da paleta azul e crédito compacto de 30 px/13 px, sem borda, sublinhado ou efeito no hover.
+
+Redes sociais: remover o isolamento de empilhamento da seção Sobre para que os botões fiquem acima do retrato em viagem. Manter verde WhatsApp e gradiente Instagram tanto em repouso quanto no hover.
+
+## Replicação completa da referência publicada e local
+
+Comparação a 1440 e 390 px: header CTA 56→48 px, descrição do hero 15→16 px, entrelinhas, alturas dos cards, processo mobile, avaliações, FAQ e rodapé divergiam. Reaplicar a ordem completa das sete folhas da pasta natane_psi, consolidando em arquivos por seção já existentes. Preservar tokens Fritz, conteúdo e contatos reais, fotos dos serviços, fontes locais, redes sociais com cores oficiais e sua sobreposição corrigida. Sem mudanças na arquitetura. Conferir também 320, 768 e 1920 px, menu, âncoras, carrossel, FAQ e processo por rolagem.
+
+### Conferência final da replicação
+
+Referência publicada e pasta local comparadas em 320, 390, 768, 1024, 1440 e 1920 px. Comparação de 58 alvos de layout com 21 propriedades; tipografia, display, posição, padding, gap, bordas e alinhamento coincidem, com a exceção intencional das fotos reais nos círculos em lugar dos ícones. Larguras e quebras de textos podem variar pelo conteúdo real.
+
+Em 1440 × 1000 px, depois de fontes e ScrollTrigger estabilizarem, as alturas coincidem: hero 1000 px; serviços 939,375 px; Sobre 832 px; processo 590,05 px; avaliações 945,375 px; FAQ 773,6 px; contato 680 px; rodapé 799,5 px. O painel conserva as 291 avaliações e a data de consulta reais; o contador fica em uma linha. Relatos completos continuam na fonte, com prévia de duas linhas nos cards. FAQ reorganizado em cinco itens, incorporando a indicação da impermeabilização à pergunta de escolha do serviço.
+
+Menu e fechamento por âncora conferidos. FAQ exclusivo com as sete cidades reais. Carrossel avançou por botão e teclado (grupos 2 e 3, deslocamentos correspondentes). Processo mobile progrediu de 0 a 1; no desktop permaneceu fixado e avançou a 0,731 por PageDown, com três números alcançados. Contato mantém fundo integral e conteúdo centralizado, esconde o botão flutuante ao entrar. Seis larguras sem transbordamento horizontal ou imagens quebradas; sem erros de console na conferência.
+
+Lint, TypeScript, formatação e 26 testes passaram. As preferências de movimento reduzido continuam tratadas no CSS e nas funções de animação; não foi feita emulação dessa preferência no navegador. Nenhuma medição Lighthouse foi alegada.
+
+## Paleta definitiva: Andressa
+
+Aplicar exclusivamente as cores publicadas em https://andressapsi.vercel.app/, preservando integralmente medidas, fontes, layout e animações da Flávia. Tokens verificados: paper #f7f8fa, ink #253342, muted #5f6b78, blue #2854d7, coral #e57e61, line #e2e6ec. Copiar também cores de gradientes, estados, bordas, sombras e superfícies: avaliações azul-marinho, cards claros, faixas azuis e rodapé claro. Conservar as cores oficiais de Google, Instagram, WhatsApp e da marca Bruno. Nenhuma imagem, fonte, texto ou recurso externo será carregado pelo site para aplicar a paleta.
+
+Paleta conferida no desktop e celular: header branco, CTA #315fe3→#244bcc, faixas #7ea6ff→#0a1230, avaliações com fundo #0d1530/#0a1127/#0c1330, cards claros e textos #4f5d6b. Medidas das oito seções preservadas em 1440×1000 px. Celular sem transbordamento nem imagens quebradas.
+
+## Correções pedidas após a paleta
+
+Restaurar hero menor (82% desktop, 92% mobile); corrigir o preenchimento indevido do arco SVG dos cards, sem redesenhar sua composição; usar apenas gradientes azuis no Sobre e nos CTAs; substituir girassóis por bolhas/gota de higienização em SVG local; retirar amarelo decorativo, inclusive estrelas e tratamentos gráficos do Google; avaliações em azul-gelo claro com texto escuro. Fotos reais mantêm suas cores originais. Sem alteração das alturas das seções.
+
+Exceção confirmada pelo usuário: restaurar integralmente as cores oficiais do Google e estrelas amarelas. No mobile, o painel do resumo Google deve ficar sem fundo, borda e sombra, mantendo a faixa multicolorida. Demais elementos decorativos continuam sem amarelo.
+
+Conferência final: arco dos serviços com fill none, hero a 82% no desktop e 92% no mobile; CTA da FAQ #315fe3→#244bcc com texto branco; Sobre somente com azuis; símbolo local de bolhas carregado. Google com as seis letras oficiais e quatro cores do G preservadas, estrelas #fbbc05; painel mobile transparente, sem borda e sem sombra. Sem transbordamento horizontal na conferência mobile.
+
+Ajuste das avaliações: título em duas linhas fixas (Quem recebeu esse / cuidado conta.), com redução fluida somente nas telas até 374 px. Substituir os pontos por progress nativo sincronizado com o grupo ativo; manter setas, deslize e navegação por teclado. Removidos estilos dos pontos desativados.
+
+## Correção do rodapé: preservar o layout
+
+Restaurar a composição anterior conforme a imagem enviada: marca, texto curto e CTA; colunas Navegar, Contato e Redes; lettering Fritz e crédito Bruno. No celular, manter marca centralizada e Navegar/Contato lado a lado. Corrigir apenas respiros, alinhamentos e quebra do telefone, sem painel novo, títulos extras ou reorganização do layout. Substituir os estilos do redesenho descartado.
+
+## Rodapé mobile: espaço final
+
+Usar o respiro enxuto da referência Oxnod apenas como orientação para o acabamento inferior. Preservar composição, textos, lettering e desktop. Reduzir o padding inferior mobile de 96 para 24 px, respeitando a área segura do aparelho, e aproximar copyright/crédito. Ocultar o WhatsApp flutuante enquanto a base estiver visível no mobile, evitando sobreposição sem reservar uma faixa vazia.
+
+## Contato: enquadramento e informação das avaliações
+
+Priorizar o topo das três fotos reais para revelar as cabeças do Fritz, conservando altura, composição central, CTAs e paralaxe. Reduzir o escurecimento nas bordas e manter contraste concentrado atrás do texto. Remover a frase de data de consulta do resumo Google, conservando a data no conteúdo de origem.
+
+Enquadramento final com as três faixas da imagem original tratadas separadamente no desktop. Foto da direita priorizada no mobile; texto deslocado dentro do espaço existente para liberar os rostos. Altura desktop de 680 px preservada; celular conferido em 320 e 390 px, sem transbordamento e com botões contidos na seção. Data removida do resumo visível e estilos exclusivos desse texto eliminados.
+
+Ajuste de contraste solicitado: intensificar a sobreposição azul-marinho sobre as fotos do contato, com maior escurecimento na região dos textos. Preservar enquadramentos, altura, tipografia e botões.
+
+## Links principais do cabeçalho
+
+Completar o menu com Avaliações e Contato, junto de Serviços, Sobre o Fritz, Como funciona e Dúvidas. Mesma lista no desktop e mobile; marca retorna ao início e CTA continua no WhatsApp. Preservar composição, cores, navegação por âncoras e fechamento do menu; conferir encaixe nas larguras intermediárias.
+
+## Cards de serviços: nova composição autorizada
+
+Refazer os cards com liberdade criativa: cabeçalho azul sóbrio, foto real circular com aro branco, título com espaço próprio e numeração discreta. Corpo claro com três informações conectadas por linha fina e pontos azuis; CTA azul com WhatsApp. Alturas alinhadas no desktop; duas colunas no tablet e uma no celular. Preservar título da seção, identidade, links reais e demais seções. Substituir integralmente o CSS anterior dos cards, removendo arcos, círculos e camadas sobrepostas sem criar novos arquivos ou dependências.
+
+Correção de direção enviada durante a implementação: as fotos devem ocupar integralmente o topo dos cards. Substituir miniatura circular por foto ampla com título sobre gradiente escuro, mantendo os três pontos, CTA e corpo claro. Preservar a camada da seção acima do retrato em movimento para que ele continue passando atrás dos cards.
