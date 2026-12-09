@@ -38,6 +38,15 @@ export function BusinessSchema() {
     '@graph': [
       business,
       {
+        '@type': 'WebSite',
+        '@id': `${site.url}/#website`,
+        url: site.url,
+        name: site.name,
+        alternateName: 'Fritz',
+        inLanguage: 'pt-BR',
+        publisher: { '@id': `${site.url}/#fritz` },
+      },
+      {
         '@type': 'WebPage',
         '@id': `${site.url}/#webpage`,
         url: site.url,
@@ -45,6 +54,7 @@ export function BusinessSchema() {
         description: site.description,
         inLanguage: 'pt-BR',
         mainEntity: { '@id': `${site.url}/#fritz` },
+        isPartOf: { '@id': `${site.url}/#website` },
         primaryImageOfPage: {
           '@type': 'ImageObject',
           url: imageUrl,

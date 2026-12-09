@@ -18,6 +18,9 @@ const navigation = [
 export function Footer() {
   return (
     <footer className="site-footer" id="rodape">
+      <h2 id="footer-title" className="tw:sr-only">
+        Informações e contato do Fritz
+      </h2>
       <div className="wrap">
         <div className="footer-grid">
           <div className="footer-brand">

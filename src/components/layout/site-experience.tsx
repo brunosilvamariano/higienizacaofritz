@@ -58,6 +58,7 @@ export default function Experience({ children }: { children: ReactNode }) {
     const setOpen = (open: boolean) => {
       toggle?.setAttribute('aria-expanded', String(open));
       toggle?.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      if (!open && menu?.contains(document.activeElement)) toggle?.focus();
       menu?.toggleAttribute('inert', !open);
       el.classList.toggle('menu-open', open);
     };

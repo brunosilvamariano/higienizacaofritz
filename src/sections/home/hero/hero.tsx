@@ -9,13 +9,14 @@ import { heroContent } from './hero.content';
 
 export function Hero() {
   return (
-    <section id="inicio" className="hero shell">
+    <section id="inicio" className="hero shell" aria-labelledby="hero-title">
       <div className="hero-copy">
         <p className="eyebrow hero-enter">
-          <span className="status-dot" /> HIGIENIZAÇÃO DE ESTOFADOS
+          <span className="status-dot" aria-hidden="true" /> HIGIENIZAÇÃO DE
+          ESTOFADOS
         </p>
         <div className="hero-lockup hero-enter">
-          <h1>
+          <h1 id="hero-title">
             Higienização Fritz:
             <br /> <em>um cuidado especial</em>
             <br /> para a sua casa.

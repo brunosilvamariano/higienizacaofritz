@@ -87,3 +87,9 @@ Correção de direção enviada durante a implementação: as fotos devem ocupar
 ## Capa de compartilhamento e buscadores
 
 Usar a captura enviada Studio_Showcase_1796795825409.png como imagem oficial de compartilhamento. Exportar JPEG 1200×630 mantendo a composição completa, com respiro na cor do site. Open Graph e Twitter reutilizam o recurso local importado; WebPage.primaryImageOfPage e LocalBusiness.image apontam à mesma imagem. Preservar favicon e layout. A escolha e a atualização da miniatura no Google são controladas pelo buscador.
+
+## Revisão de SEO, semântica e divisor
+
+Restaurar a linha fina com o símbolo local de gota/bolhas entre Serviços e Sobre, como decoração sem ocupar espaço no fluxo. Preservar medidas e efeitos das seções. Revisar títulos associados às regiões, hierarquia do rodapé, listas e navegação por teclado. Consolidar WebSite/WebPage/LocalBusiness, canonical, imagem social, robots e sitemap sem inventar dados comerciais. Restringir o foco às avaliações visíveis no carrossel; manter setas, deslize, progresso e movimento reduzido. Comparar dimensões antes/depois no desktop e mobile.
+
+Verificação concluída: dimensões das seções e do rodapé preservadas em 1440×1000 e 390×844 px; sem transbordamento. Menu com Escape e retorno de foco, atalho para conteúdo, FAQ pelo teclado e carrossel até o último grupo conferidos. Auditoria executada no desenvolvimento e no build de produção: H1 único, imagens com alt, IDs/ARIA válidos, canonical, Open Graph/Twitter, imagem acessível, WebSite/WebPage/LocalBusiness, sitemap de uma página com imagem e robots. Lint, TypeScript, formatação, 26 testes e build passaram. Não foi feita certificação WCAG nem medição Lighthouse; dados não fornecidos, como endereço completo e horários, não foram inventados.

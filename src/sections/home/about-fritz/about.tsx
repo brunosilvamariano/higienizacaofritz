@@ -7,7 +7,11 @@ import { ABOUT_PORTRAIT } from '@/components/ui/portrait';
 
 export function About() {
   return (
-    <section id="sobre" className="about section wrap editorial-about">
+    <section
+      id="sobre"
+      className="about section wrap editorial-about"
+      aria-labelledby="about-title"
+    >
       <span
         id="sobre-a-fritz"
         className="reference-anchor"
@@ -90,7 +94,7 @@ export function About() {
       </div>
       <div className="about-copy" data-reveal>
         <p className="eyebrow">SOBRE O FRITZ</p>
-        <h2>
+        <h2 id="about-title">
           Prazer, somos Fritz.
           <br />
           Vamos <em>cuidar da casa.</em>

@@ -29,6 +29,7 @@ export function Services() {
         <div className="services-grid">
           {serviceCards.map(({ title, photo, photoAlt, details }, index) => (
             <article
+              aria-labelledby={`service-title-${index + 1}`}
               className="service-card tw:flex tw:flex-col"
               key={title}
               data-reveal
@@ -45,10 +46,11 @@ export function Services() {
                 <span className="service-card-index" aria-hidden="true">
                   0{index + 1}
                 </span>
-                <h3>{title}</h3>
+                <h3 id={`service-title-${index + 1}`}>{title}</h3>
               </div>
               <div className="service-card-body tw:flex tw:flex-1 tw:flex-col">
-                <ul className="service-details">
+                {/* biome-ignore lint/a11y/noRedundantRoles: Preserve list announcements in Safari when list-style is none. */}
+                <ul className="service-details" role="list">
                   {details.map((detail) => (
                     <li key={detail}>{detail}</li>
                   ))}

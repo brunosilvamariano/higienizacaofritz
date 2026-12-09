@@ -6,6 +6,29 @@
     radial-gradient(ellipse at 85% 18%, #e5edfc 0, transparent 60%),
     var(--paper);
 }
+.services::after {
+  content: '';
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  width: min(1184px, calc(100% - 80px));
+  height: 44px;
+  bottom: -22px;
+  left: 50%;
+  translate: -50% 0;
+  background:
+    var(--cleaning-mark-image) center / 32px 32px no-repeat,
+    radial-gradient(circle at center, var(--paper) 0 27px, transparent 28px),
+    linear-gradient(
+        90deg,
+        transparent,
+        #5a86e865 18%,
+        #5a86e885 50%,
+        #5a86e865 82%,
+        transparent
+      )
+      center / 100% 1px no-repeat;
+}
 .services .section-head {
   display: flex;
   align-items: flex-end;
@@ -191,6 +214,13 @@
   }
 }
 @media (max-width: 767px) {
+  .services::after {
+    width: calc(100% - 48px);
+    background-size:
+      28px 28px,
+      auto,
+      100% 1px;
+  }
   .services .section-head {
     display: block;
   }

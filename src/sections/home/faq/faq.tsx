@@ -6,10 +6,14 @@ import { faqItems } from './faq.content';
 
 export function Faq() {
   return (
-    <section id="duvidas" className="faq section wrap">
+    <section
+      id="duvidas"
+      className="faq section wrap"
+      aria-labelledby="faq-title"
+    >
       <div className="faq-intro" data-reveal>
         <p className="eyebrow">DÚVIDAS FREQUENTES</p>
-        <h2>
+        <h2 id="faq-title">
           Uma boa conversa
           <br />
           começa com <em>clareza.</em>

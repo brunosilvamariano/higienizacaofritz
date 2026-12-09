@@ -55,7 +55,7 @@
   letter-spacing: 0.08em;
   line-height: 1.5;
   text-transform: uppercase;
-  color: #7d899b;
+  color: var(--muted);
 }
 .footer-col a {
   display: inline-flex;

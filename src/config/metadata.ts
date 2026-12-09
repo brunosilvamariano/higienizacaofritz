@@ -13,6 +13,9 @@ const shareImage = {
 export const siteMetadata: Metadata = {
   metadataBase: new URL(site.url),
   applicationName: site.name,
+  publisher: site.name,
+  referrer: 'strict-origin-when-cross-origin',
+  formatDetection: { telephone: false, email: false, address: false },
   title: { default: site.title, template: '%s | Fritz' },
   description: site.description,
   alternates: { canonical: '/' },

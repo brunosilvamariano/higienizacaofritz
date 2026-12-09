@@ -48,7 +48,8 @@ function GoogleMark({ size = 22 }: { size?: number }) {
 export default function Testimonials() {
   const viewport = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [last, setLast] = useState(2);
+  const [last, setLast] = useState(Math.max(0, reviews.length - 2));
+  const visibleCount = reviews.length - last;
   const step = useRef(0);
   useEffect(() => {
     const el = viewport.current;
@@ -81,6 +82,7 @@ export default function Testimonials() {
     });
   };
   const keyboard = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === 'ArrowRight') {
       event.preventDefault();
       go(active + 1);
@@ -168,6 +170,7 @@ export default function Testimonials() {
           >
             {/* biome-ignore lint/a11y/useSemanticElements: Named scroll viewport is nested within the carousel section. */}
             <div
+              id="reviews-viewport"
               className="reviews-window"
               role="region"
               // biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard navigation is required for this scrollable carousel.
@@ -182,8 +185,12 @@ export default function Testimonials() {
               }}
               aria-label="Avaliações. Use as setas do teclado ou deslize para navegar."
             >
-              {reviews.map((review) => (
-                <article className="review-note" key={review.author}>
+              {reviews.map((review, index) => (
+                <article
+                  className="review-note"
+                  key={review.author}
+                  inert={index < active || index >= active + visibleCount}
+                >
                   <header className="review-note-header">
                     <Image
                       className="review-person review-avatar"
@@ -228,6 +235,7 @@ export default function Testimonials() {
                 onClick={() => go(active - 1)}
                 disabled={active === 0}
                 aria-label="Avaliação anterior"
+                aria-controls="reviews-viewport"
               >
                 <ArrowLeft size={19} />
               </button>
@@ -243,6 +251,7 @@ export default function Testimonials() {
                 onClick={() => go(active + 1)}
                 disabled={active >= last}
                 aria-label="Próxima avaliação"
+                aria-controls="reviews-viewport"
               >
                 <ArrowRight size={19} />
               </button>
