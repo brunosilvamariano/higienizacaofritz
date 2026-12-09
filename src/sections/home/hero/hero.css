@@ -815,6 +815,7 @@
 @media (width<=767px) {
   #inicio .hero-copy {
     padding-top: 9rem;
+    padding-inline: 12px;
   }
 }
 @media (width>=768px) {
@@ -1012,4 +1013,10 @@
 }
 .hero-marquee:before {
   background: radial-gradient(40% 140% at 82% 0, #ffffff26, transparent 70%);
+}
+
+@media (max-width: 359px) {
+  #inicio .hero-copy {
+    padding-inline: 8px;
+  }
 }

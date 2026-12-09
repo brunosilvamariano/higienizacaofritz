@@ -1,53 +1,53 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { tracking, trackingAvailable } from '@/config/tracking';
+import { useEffect, useRef, useState } from 'react';
+import { trackingAvailable } from '@/config/tracking';
+import { privacy } from '@/config/privacy';
 import {
-  type Consent,
   startTracking,
   stopTracking,
   trackContact,
+  type Consent,
 } from './tracking-runtime';
+import {
+  availableConsent,
+  allowedConsent,
+  denied,
+  parseConsent,
+  serializeConsent,
+} from './consent-preferences';
+import { PrivacyPolicy, PrivacyPolicyLink } from './privacy-policy';
 import './consent.css';
 
-const storageKey = 'fritz-consent-v1';
-const expiry = 180 * 24 * 60 * 60 * 1000;
-const denied: Consent = { analytics: false, marketing: false };
-
-function readConsent(): Consent | null {
+function readConsent() {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
-    if (
-      saved &&
-      typeof saved.analytics === 'boolean' &&
-      typeof saved.marketing === 'boolean' &&
-      typeof saved.savedAt === 'number' &&
-      Date.now() - saved.savedAt >= 0 &&
-      Date.now() - saved.savedAt < expiry
-    ) {
-      return { analytics: saved.analytics, marketing: saved.marketing };
-    }
+    return parseConsent(localStorage.getItem(privacy.storageKey));
   } catch {
-    /* Armazenamento indisponível: pedir escolha sem ativar tags. */
+    return null;
   }
-  return null;
 }
 
 export function ConsentManager() {
+  const panel = useRef<HTMLElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
   const [open, setOpen] = useState(false);
+  const [customize, setCustomize] = useState(false);
   const [choice, setChoice] = useState<Consent>(denied);
   const [saved, setSaved] = useState<Consent | null>(null);
-
+  const [notice, setNotice] = useState('');
   useEffect(() => {
-    if (!trackingAvailable) return;
     const previous = readConsent();
     setSaved(previous);
     setChoice(previous || denied);
     setOpen(!previous);
-    if (previous) startTracking(previous);
-    const show = () => setOpen(true);
+    if (previous && trackingAvailable) startTracking(previous);
+    const show = () => {
+      returnFocus.current = document.activeElement as HTMLElement | null;
+      setCustomize(true);
+      setOpen(true);
+    };
     const sync = (event: StorageEvent) => {
-      if (event.key === storageKey || event.key === null) {
+      if (event.key === privacy.storageKey || event.key === null) {
         stopTracking();
         window.location.reload();
       }
@@ -61,102 +61,137 @@ export function ConsentManager() {
       document.removeEventListener('click', trackContact);
     };
   }, []);
-
+  useEffect(() => {
+    if (open && customize) panel.current?.focus({ preventScroll: true });
+  }, [open, customize]);
   function save(next: Consent) {
+    const allowed = allowedConsent(next);
+    let persisted = false;
     try {
-      localStorage.setItem(
-        storageKey,
-        JSON.stringify({ ...next, savedAt: Date.now() }),
-      );
+      localStorage.setItem(privacy.storageKey, serializeConsent(allowed));
+      persisted = true;
     } catch {
-      /* A escolha continua válida nesta página. */
+      stopTracking();
+      setNotice(
+        'Não foi possível guardar sua escolha. Os opcionais permanecerão bloqueados nesta visita.',
+      );
     }
-    setChoice(next);
-    setSaved(next);
+    setChoice(persisted ? allowed : denied);
     setOpen(false);
+    returnFocus.current?.focus({ preventScroll: true });
+    if (!persisted) return;
     if (
       saved &&
-      (saved.analytics !== next.analytics || saved.marketing !== next.marketing)
+      (saved.analytics !== allowed.analytics ||
+        saved.marketing !== allowed.marketing)
     ) {
       stopTracking();
-      // Recarregar remove SDKs já executados e reaplica somente as categorias permitidas.
       window.location.reload();
-    } else startTracking(next);
+      return;
+    }
+    setSaved(allowed);
+    if (trackingAvailable) startTracking(allowed);
   }
-
-  if (!trackingAvailable || !open) return null;
   return (
-    <section
-      className="consent-panel tw:overflow-y-auto tw:bg-paper tw:text-ink"
-      aria-labelledby="consent-title"
-      aria-describedby="consent-description"
-    >
-      <h2 id="consent-title">Sua privacidade, suas escolhas.</h2>
-      <p id="consent-description">
-        Com sua autorização, usamos Google e Meta para entender as visitas e
-        medir anúncios. Você pode recusar ou mudar sua escolha no rodapé.
-      </p>
-      <a href={tracking.privacyUrl} target="_blank" rel="noopener noreferrer">
-        Ler política de privacidade (nova aba)
-      </a>
-      <div className="consent-options tw:grid tw:gap-[12px] tw:my-[18px]">
-        {tracking.ga4 && (
-          <label>
-            <input
-              type="checkbox"
-              checked={choice.analytics}
-              onChange={(event) =>
-                setChoice({ ...choice, analytics: event.target.checked })
-              }
-            />{' '}
-            Estatísticas de navegação (Google Analytics)
-          </label>
-        )}
-        {(tracking.ads || tracking.meta) && (
-          <label>
-            <input
-              type="checkbox"
-              checked={choice.marketing}
-              onChange={(event) =>
-                setChoice({ ...choice, marketing: event.target.checked })
-              }
-            />{' '}
-            Publicidade e medição de anúncios (Google/Meta)
-          </label>
-        )}
-      </div>
-      <div className="consent-actions tw:flex tw:flex-wrap tw:gap-[8px]">
-        <button type="button" onClick={() => save(denied)}>
-          Recusar opcionais
-        </button>
-        <button type="button" onClick={() => save(choice)}>
-          Salvar escolhas
-        </button>
-        <button
-          type="button"
-          onClick={() =>
-            save({
-              analytics: Boolean(tracking.ga4),
-              marketing: Boolean(tracking.ads || tracking.meta),
-            })
-          }
+    <>
+      <PrivacyPolicy />
+      <span className="tw:sr-only" role="status">
+        {notice}
+      </span>
+      {open && (
+        <section
+          ref={panel}
+          tabIndex={-1}
+          className="consent-panel"
+          aria-labelledby="consent-title"
+          aria-describedby="consent-description"
         >
-          Aceitar todos
-        </button>
-      </div>
-    </section>
+          <p className="consent-eyebrow">SUAS ESCOLHAS IMPORTAM</p>
+          <h2 id="consent-title">Cookies e privacidade</h2>
+          <p id="consent-description">
+            {trackingAvailable
+              ? 'Você escolhe se permite estatísticas de navegação e medição de anúncios. Recusar os opcionais não impede o uso do site.'
+              : 'Guardamos sua preferência neste navegador. No momento, não há ferramentas opcionais de estatísticas ou publicidade ativas.'}
+          </p>
+          <PrivacyPolicyLink />
+          {customize && (
+            <div className="consent-options">
+              <p className="consent-essential">
+                <strong>Necessários</strong>
+                <span>
+                  Sempre ativos para operação e registro da sua escolha.
+                </span>
+              </p>
+              {availableConsent.analytics && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={choice.analytics}
+                    onChange={(event) =>
+                      setChoice({ ...choice, analytics: event.target.checked })
+                    }
+                  />
+                  Estatísticas de navegação
+                </label>
+              )}
+              {availableConsent.marketing && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={choice.marketing}
+                    onChange={(event) =>
+                      setChoice({ ...choice, marketing: event.target.checked })
+                    }
+                  />
+                  Publicidade e medição de campanhas
+                </label>
+              )}
+            </div>
+          )}
+          <div className="consent-actions tw:flex tw:flex-wrap tw:gap-2">
+            {trackingAvailable ? (
+              <>
+                <button type="button" onClick={() => save(denied)}>
+                  Somente necessários
+                </button>
+                <button type="button" onClick={() => save(availableConsent)}>
+                  Aceitar todos
+                </button>
+                {customize && (
+                  <button type="button" onClick={() => save(choice)}>
+                    Salvar escolhas
+                  </button>
+                )}
+              </>
+            ) : (
+              <button type="button" onClick={() => save(denied)}>
+                Entendi
+              </button>
+            )}
+          </div>
+          {trackingAvailable && !customize && (
+            <button
+              className="consent-customize"
+              type="button"
+              onClick={() => setCustomize(true)}
+            >
+              Personalizar minha escolha
+            </button>
+          )}
+        </section>
+      )}
+    </>
   );
 }
 
 export function PrivacyPreferences() {
-  if (!trackingAvailable) return null;
   return (
     <button
-      className="privacy-preferences tw:block tw:mt-[16px] tw:min-h-[44px]"
+      className="privacy-preferences"
       type="button"
       onClick={() => window.dispatchEvent(new Event('fritz:privacy'))}
     >
-      Preferências de privacidade
+      Preferências de cookies
     </button>
   );
 }

@@ -243,3 +243,12 @@
     transform: none;
   }
 }
+
+.footer-privacy {
+  font-size: 12px;
+}
+@media (max-width: 767px) {
+  .footer-privacy {
+    justify-content: center;
+  }
+}

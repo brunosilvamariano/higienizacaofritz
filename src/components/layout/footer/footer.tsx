@@ -4,6 +4,8 @@ import WhatsAppIcon from '@/components/ui/icons';
 import developerSignature from '@/assets/images/shared/bruno-mariano/assinatura-branca.png';
 import { Brand } from '@/components/layout/header/brand';
 import { contact, whatsappUrl } from '@/config/contact';
+import { PrivacyPreferences } from '@/components/analytics/consent';
+import { PrivacyPolicyLink } from '@/components/analytics/privacy-policy';
 import './footer.css';
 
 const contactUrl = whatsappUrl();
@@ -79,7 +81,13 @@ export function Footer() {
           <span>Fritz.</span>
         </div>
         <div className="footer-base">
-          <span>© {new Date().getFullYear()} Fritz. Feito com intenção.</span>
+          <div className="footer-meta">
+            <span>© {new Date().getFullYear()} Fritz. Feito com intenção.</span>
+            <div className="footer-privacy tw:flex tw:flex-wrap tw:gap-x-4">
+              <PrivacyPolicyLink />
+              <PrivacyPreferences />
+            </div>
+          </div>
           <a
             className="footer-developer"
             href="https://brunomarianosilva.com.br/"

@@ -1,5 +1,13 @@
 # Fritz — correção e limpeza
 
+## Documentação, privacidade e ajuste mobile — dezembro de 2026
+
+Criar README com capa azul animada discreta, alternativa estática para movimento reduzido, fotografias reais do projeto, navegação e guias técnicos. A capa pertence somente à documentação; não alterar a apresentação do site. Documentar autoria, licenças e uma proposta contratual de reserva de reutilização, separando código genérico de materiais da Fritz.
+
+Manter a página única e apresentar a política em diálogo nativo acessível. Aviso compacto com a paleta azul atual, escolhas equivalentes quando houver opcionais e confirmação informativa enquanto estiverem desativados. Preferências revisáveis no rodapé. Responsável: Fritz, WhatsApp +55 47 99905-1278. Preservar cabeçalho, retratos, navegação, animações e composição das seções. No mobile, corrigir apenas o recuo horizontal adicional do texto do hero para coincidir com o container das demais seções.
+
+Verificação desta revisão: hero e serviços alinhados em 24 px na largura de 390 px e em 20 px na largura de 320 px. Política conferida em 320, 390 e 1440 px, sem transbordamento, com Escape e retorno de foco. Preferências abertas pelo rodapé recebem foco e o devolvem ao botão após salvar. No build de produção, o aviso apareceu na primeira visita e permaneceu fechado após confirmação e recarga; nenhum SDK opcional foi carregado na configuração desativada. Passaram 34 testes, lint, TypeScript, formatação, build webpack e auditoria HTTP de SEO/semântica. Links locais da documentação conferidos; capa GIF com 12 quadros e alternativa SVG. Sem medição Lighthouse ou certificação jurídica/WCAG.
+
 Referência de layout, fontes, dimensões, responsividade e interatividade: https://psicologaflaviaoliveira.vercel.app/. Somente as cores continuam vindo de https://andressapsi.vercel.app/. Página única com conteúdo, contato, imagens e avaliações reais da Fritz.
 
 Correções: ícones centralizados sem recorte; fundos contínuos de seção; mesmos containers e espaçamentos do site publicado. Consolidar o CSS por seção e retirar camadas corretivas e variantes antigas. Preservar menu, âncoras, imagem em viagem, faixas, processo por rolagem, carrossel manual, FAQ e consentimento. Inter e Courgette locais com OFL; nenhuma fonte alternativa será mantida.

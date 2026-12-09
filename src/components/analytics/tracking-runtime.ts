@@ -31,6 +31,7 @@ function loadScript(id: string, src: string) {
 }
 
 export function startTracking(consent: Consent) {
+  if (!tracking.enabled) return;
   current = consent;
   const googleId =
     (consent.analytics && tracking.ga4) || (consent.marketing && tracking.ads);

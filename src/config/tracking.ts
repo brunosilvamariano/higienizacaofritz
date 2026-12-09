@@ -23,16 +23,7 @@ export const tracking = {
     /^\d+$/,
     'META_PIXEL_ID',
   ),
-  privacyUrl: process.env.NEXT_PUBLIC_PRIVACY_URL || '',
+  privacyUrl: '#privacidade',
 };
 export const trackingAvailable =
   enabled && Boolean(tracking.ga4 || tracking.ads || tracking.meta);
-if (
-  trackingAvailable &&
-  (!tracking.privacyUrl.startsWith('https://') ||
-    !URL.canParse(tracking.privacyUrl))
-) {
-  throw new Error(
-    'Configure NEXT_PUBLIC_PRIVACY_URL com a política publicada antes de ativar a medição.',
-  );
-}

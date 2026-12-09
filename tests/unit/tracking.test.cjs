@@ -3,9 +3,10 @@ const assert = require('node:assert/strict');
 const { loadTs } = require('./helpers/load-ts.cjs');
 
 // SDKs não são executados: testes isolados da rede e de contas reais.
-function harness() {
+function harness(enabled = true) {
   const scripts = [];
   const config = {
+    enabled,
     ga4: 'G-TEST',
     ads: 'AW-123',
     adsLabel: 'unit-test',
@@ -113,4 +114,12 @@ test('clique sem elemento não gera conversão', () => {
   const count = h.commands().length;
   h.api.trackContact({ target: null });
   assert.equal(h.commands().length, count);
+});
+
+test('chave de medição desligada bloqueia scripts mesmo com autorização', () => {
+  const h = harness(false);
+  h.api.startTracking({ analytics: true, marketing: true });
+  h.click();
+  assert.equal(h.scripts.length, 0);
+  assert.equal(h.commands().length, 0);
 });

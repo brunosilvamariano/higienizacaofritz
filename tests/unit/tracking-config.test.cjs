@@ -7,7 +7,6 @@ const load = (env) =>
 const active = {
   NEXT_PUBLIC_TRACKING_ENABLED: 'true',
   NEXT_PUBLIC_GA4_ID: 'G-TEST123',
-  NEXT_PUBLIC_PRIVACY_URL: 'https://exemplo.com.br/privacidade',
 };
 
 test('sem variáveis a medição fica indisponível', () => {
@@ -39,15 +38,6 @@ test('ID em formato inválido é recusado', () => {
   );
 });
 
-test('medição ativa exige política de privacidade em HTTPS', () => {
-  for (const NEXT_PUBLIC_PRIVACY_URL of [
-    '',
-    'http://exemplo.com.br/p',
-    'https://',
-  ]) {
-    assert.throws(
-      () => load({ ...active, NEXT_PUBLIC_PRIVACY_URL }),
-      /NEXT_PUBLIC_PRIVACY_URL/,
-    );
-  }
+test('política integrada está disponível na página única', () => {
+  assert.equal(load(active).tracking.privacyUrl, '#privacidade');
 });

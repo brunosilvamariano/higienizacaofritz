@@ -1,135 +1,147 @@
-[existente] .editorconfig
-[existente] .env.example
-[existente] .env.local
-[existente] .github/workflows/ci.yml
-[existente] .gitignore
-[existente] .node-version
-[existente] .npmrc
-[existente] .prettierignore
-[existente] AGENTS.md
-[existente] README.md
-[existente] biome.json
-[existente] docs/design-brief.md
-[existente] docs/estrutura-limpeza.txt
-[existente] docs/guias/arquitetura.md
-[existente] docs/guias/dependencias.md
-[existente] docs/guias/secao-modelo.md
-[existente] docs/guias/tailwind-e-css.md
-[existente] next-env.d.ts
-[existente] next.config.ts
-[existente] package-lock.json
-[existente] package.json
-[existente] postcss.config.mjs
-[existente] prettier.config.mjs
-[existente] scripts/audit-fritz.cjs
-[existente] src/app/apple-icon.png
-[existente] src/app/error.tsx
-[existente] src/app/icon.png
-[existente] src/app/layout.tsx
-[existente] src/app/not-found.tsx
-[existente] src/app/page.tsx
-[existente] src/app/robots.ts
-[existente] src/app/sitemap.ts
-[existente] src/assets/fonts/courgette/Courgette-Regular.ttf
-[existente] src/assets/fonts/courgette/OFL.txt
-[existente] src/assets/fonts/inter/Inter-Variable.ttf
-[existente] src/assets/fonts/inter/OFL.txt
-[existente] src/assets/icons/tabler/LICENSE
-[existente] src/assets/images/pages/home/about-fritz/about.webp
-[existente] src/assets/images/pages/home/hero/desktop.webp
-[existente] src/assets/images/shared/decorations/cleaning-bubbles.svg
-[existente] src/assets/images/shared/fritz/fritz-mark.png
-[existente] src/assets/images/shared/fritz/google-reviews/aline-grasso.webp
-[existente] src/assets/images/shared/fritz/google-reviews/andrey-eduardo.webp
-[existente] src/assets/images/shared/fritz/google-reviews/anne-karoline.webp
-[existente] src/assets/images/shared/fritz/google-reviews/bia-marina.webp
-[existente] src/assets/images/shared/fritz/google-reviews/bruna-sena.webp
-[existente] src/assets/images/shared/fritz/google-reviews/camijoias.webp
-[existente] src/assets/images/shared/fritz/google-reviews/camila-rosa-gomes.webp
-[existente] src/assets/images/shared/fritz/google-reviews/carla-morante.webp
-[existente] src/assets/images/shared/fritz/google-reviews/caroline-gros.webp
-[existente] src/assets/images/shared/fritz/google-reviews/cris-witt.webp
-[existente] src/assets/images/shared/fritz/google-reviews/fernanda-almeida.webp
-[existente] src/assets/images/shared/fritz/google-reviews/jaqueline-de-picoli.webp
-[existente] src/assets/images/shared/fritz/google-reviews/kate-susan-frankowiak.webp
-[existente] src/assets/images/shared/fritz/google-reviews/ketti-pars.webp
-[existente] src/assets/images/shared/fritz/google-reviews/lilia-rios.webp
-[existente] src/assets/images/shared/fritz/google-reviews/marina-rupp.webp
-[existente] src/assets/images/shared/fritz/google-reviews/priscila-lopes.webp
-[existente] src/assets/images/shared/fritz/google-reviews/rubia-alessandra-silva-quito.webp
-[existente] src/assets/images/shared/fritz/google-reviews/thays-leal.webp
-[existente] src/assets/images/shared/fritz/google-reviews/vera-r.webp
-[existente] src/assets/images/shared/fritz/social-share.jpg
-[existente] src/components/analytics/consent.css
-[existente] src/components/analytics/consent.tsx
-[existente] src/components/analytics/tracking-runtime.ts
-[existente] src/components/layout/anchor-navigation.tsx
-[existente] src/components/layout/footer/footer.css
-[existente] src/components/layout/footer/footer.tsx
-[existente] src/components/layout/header/brand.css
-[existente] src/components/layout/header/brand.tsx
-[existente] src/components/layout/header/header-status.tsx
-[existente] src/components/layout/header/header.css
-[existente] src/components/layout/header/header.tsx
-[existente] src/components/layout/site-experience.tsx
-[existente] src/components/seo-business-schema.tsx
-[existente] src/components/ui/arrow.tsx
-[existente] src/components/ui/decorations.ts
-[existente] src/components/ui/icons.tsx
-[existente] src/components/ui/loop-marquee.tsx
-[existente] src/components/ui/parallax-image.tsx
-[existente] src/components/ui/portrait-travel.tsx
-[existente] src/components/ui/portrait.ts
-[existente] src/config/contact.ts
-[existente] src/config/legacy-redirects.ts
-[existente] src/config/metadata.ts
-[existente] src/config/routes.ts
-[existente] src/config/site.ts
-[existente] src/config/tracking.ts
-[existente] src/content/google-reviews.ts
-[existente] src/content/service-areas.ts
-[existente] src/lib/focus-anchor.ts
-[existente] src/lib/navigate-anchor.ts
-[existente] src/lib/plain-click.ts
-[existente] src/sections/home/about-fritz/about.css
-[existente] src/sections/home/about-fritz/about.tsx
-[existente] src/sections/home/contact/contact.content.ts
-[existente] src/sections/home/contact/contact.css
-[existente] src/sections/home/contact/contact.tsx
-[existente] src/sections/home/faq/faq.content.ts
-[existente] src/sections/home/faq/faq.css
-[existente] src/sections/home/faq/faq.tsx
-[existente] src/sections/home/hero/hero.content.ts
-[existente] src/sections/home/hero/hero.css
-[existente] src/sections/home/hero/hero.tsx
-[existente] src/sections/home/process/process.content.ts
-[existente] src/sections/home/process/process.css
-[existente] src/sections/home/process/process.tsx
-[existente] src/sections/home/service-marquee/service-marquee.css
-[existente] src/sections/home/service-marquee/service-marquee.tsx
-[existente] src/sections/home/services/services.content.ts
-[existente] src/sections/home/services/services.css
-[existente] src/sections/home/services/services.tsx
-[existente] src/sections/home/testimonials/testimonials.css
-[existente] src/sections/home/testimonials/testimonials.tsx
-[existente] src/styles/fonts.ts
-[existente] src/styles/globals.css
-[existente] src/styles/site.css
-[existente] src/styles/tailwind-theme.css
-[existente] src/styles/tokens.css
-[existente] tests/unit/contact.test.cjs
-[existente] tests/unit/helpers/load-ts.cjs
-[existente] tests/unit/plain-click.test.cjs
-[existente] tests/unit/routes.test.cjs
-[existente] tests/unit/service-areas.test.cjs
-[existente] tests/unit/site.test.cjs
-[existente] tests/unit/tracking-config.test.cjs
-[existente] tests/unit/tracking.test.cjs
-[existente] tsconfig.json
-[existente] tsconfig.tsbuildinfo
+Inventário dos arquivos versionados da Fritz — 9 de dezembro de 2026
+Exclui dependências, ambientes privados, caches e artefatos de build.
 
-Recursos atualizados: src/assets/images/pages/home/hero/hero.webp e src/assets/images/pages/home/about-fritz/about.webp
-
-[existente] src/assets/images/pages/home/services/estofados.webp
-[existente] src/assets/images/pages/home/services/tapetes.webp
-[existente] src/assets/images/pages/home/services/impermeabilizacao.webp
+.editorconfig
+.env.example
+.github/workflows/ci.yml
+.gitignore
+.node-version
+.npmrc
+.prettierignore
+AGENTS.md
+LICENSE.md
+README.md
+biome.json
+docs/assets/banner.gif
+docs/assets/banner.svg
+docs/design-brief.md
+docs/estrutura-limpeza.txt
+docs/estrutura-planejada.txt
+docs/guias/arquitetura.md
+docs/guias/dependencias.md
+docs/guias/operacao.md
+docs/guias/privacidade.md
+docs/guias/reutilizacao.md
+docs/guias/secao-modelo.md
+docs/guias/tailwind-e-css.md
+next-env.d.ts
+next.config.ts
+package-lock.json
+package.json
+postcss.config.mjs
+prettier.config.mjs
+scripts/audit-fritz.cjs
+src/app/apple-icon.png
+src/app/error.tsx
+src/app/icon.png
+src/app/layout.tsx
+src/app/not-found.tsx
+src/app/page.tsx
+src/app/robots.ts
+src/app/sitemap.ts
+src/assets/fonts/courgette/Courgette-Regular.ttf
+src/assets/fonts/courgette/OFL.txt
+src/assets/fonts/inter/Inter-Variable.ttf
+src/assets/fonts/inter/OFL.txt
+src/assets/icons/tabler/LICENSE
+src/assets/images/pages/home/about-fritz/about.webp
+src/assets/images/pages/home/hero/desktop.webp
+src/assets/images/pages/home/hero/hero.webp
+src/assets/images/pages/home/services/estofados.webp
+src/assets/images/pages/home/services/impermeabilizacao.webp
+src/assets/images/pages/home/services/tapetes.webp
+src/assets/images/shared/bruno-mariano/assinatura-branca.png
+src/assets/images/shared/decorations/cleaning-bubbles.svg
+src/assets/images/shared/fritz/fritz-mark.png
+src/assets/images/shared/fritz/google-reviews/aline-grasso.webp
+src/assets/images/shared/fritz/google-reviews/andrey-eduardo.webp
+src/assets/images/shared/fritz/google-reviews/anne-karoline.webp
+src/assets/images/shared/fritz/google-reviews/bia-marina.webp
+src/assets/images/shared/fritz/google-reviews/bruna-sena.webp
+src/assets/images/shared/fritz/google-reviews/camijoias.webp
+src/assets/images/shared/fritz/google-reviews/camila-rosa-gomes.webp
+src/assets/images/shared/fritz/google-reviews/carla-morante.webp
+src/assets/images/shared/fritz/google-reviews/caroline-gros.webp
+src/assets/images/shared/fritz/google-reviews/cris-witt.webp
+src/assets/images/shared/fritz/google-reviews/fernanda-almeida.webp
+src/assets/images/shared/fritz/google-reviews/jaqueline-de-picoli.webp
+src/assets/images/shared/fritz/google-reviews/kate-susan-frankowiak.webp
+src/assets/images/shared/fritz/google-reviews/ketti-pars.webp
+src/assets/images/shared/fritz/google-reviews/lilia-rios.webp
+src/assets/images/shared/fritz/google-reviews/marina-rupp.webp
+src/assets/images/shared/fritz/google-reviews/priscila-lopes.webp
+src/assets/images/shared/fritz/google-reviews/rubia-alessandra-silva-quito.webp
+src/assets/images/shared/fritz/google-reviews/thays-leal.webp
+src/assets/images/shared/fritz/google-reviews/vera-r.webp
+src/assets/images/shared/fritz/social-share.jpg
+src/components/analytics/consent-preferences.ts
+src/components/analytics/consent.css
+src/components/analytics/consent.tsx
+src/components/analytics/privacy-policy.css
+src/components/analytics/privacy-policy.tsx
+src/components/analytics/tracking-runtime.ts
+src/components/layout/anchor-navigation.tsx
+src/components/layout/footer/footer.css
+src/components/layout/footer/footer.tsx
+src/components/layout/header/brand.css
+src/components/layout/header/brand.tsx
+src/components/layout/header/header-status.tsx
+src/components/layout/header/header.css
+src/components/layout/header/header.tsx
+src/components/layout/site-experience.tsx
+src/components/seo-business-schema.tsx
+src/components/ui/arrow.tsx
+src/components/ui/decorations.ts
+src/components/ui/icons.tsx
+src/components/ui/loop-marquee.tsx
+src/components/ui/parallax-image.tsx
+src/components/ui/portrait-travel.tsx
+src/components/ui/portrait.ts
+src/config/contact.ts
+src/config/legacy-redirects.ts
+src/config/metadata.ts
+src/config/privacy.ts
+src/config/routes.ts
+src/config/site.ts
+src/config/tracking.ts
+src/content/google-reviews.ts
+src/content/service-areas.ts
+src/lib/focus-anchor.ts
+src/lib/navigate-anchor.ts
+src/lib/plain-click.ts
+src/sections/home/about-fritz/about.css
+src/sections/home/about-fritz/about.tsx
+src/sections/home/contact/contact.content.ts
+src/sections/home/contact/contact.css
+src/sections/home/contact/contact.tsx
+src/sections/home/faq/faq.content.ts
+src/sections/home/faq/faq.css
+src/sections/home/faq/faq.tsx
+src/sections/home/hero/hero.content.ts
+src/sections/home/hero/hero.css
+src/sections/home/hero/hero.tsx
+src/sections/home/process/process.content.ts
+src/sections/home/process/process.css
+src/sections/home/process/process.tsx
+src/sections/home/service-marquee/service-marquee.css
+src/sections/home/service-marquee/service-marquee.tsx
+src/sections/home/services/services.content.ts
+src/sections/home/services/services.css
+src/sections/home/services/services.tsx
+src/sections/home/testimonials/testimonials.css
+src/sections/home/testimonials/testimonials.tsx
+src/styles/fonts.ts
+src/styles/globals.css
+src/styles/site.css
+src/styles/tailwind-theme.css
+src/styles/tokens.css
+tests/unit/consent-preferences.test.cjs
+tests/unit/contact.test.cjs
+tests/unit/helpers/load-ts.cjs
+tests/unit/plain-click.test.cjs
+tests/unit/routes.test.cjs
+tests/unit/service-areas.test.cjs
+tests/unit/site.test.cjs
+tests/unit/tracking-config.test.cjs
+tests/unit/tracking.test.cjs
+tsconfig.json

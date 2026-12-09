@@ -1,0 +1,132 @@
+.privacy-policy {
+  width: min(760px, calc(100% - 32px));
+  max-height: min(88dvh, 900px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 100px #0a12304d;
+}
+.privacy-policy::backdrop {
+  background: #0a1230a6;
+  backdrop-filter: blur(5px);
+}
+.privacy-policy-header {
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.privacy-policy-header p {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+.privacy-policy-header h2 {
+  font-size: clamp(22px, 4vw, 28px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.privacy-close {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #f0f4fc;
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1;
+}
+.privacy-policy-body {
+  padding: 24px 28px;
+}
+.privacy-policy-body p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 12px 0;
+  color: var(--muted);
+}
+.privacy-policy-body h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 28px;
+  color: var(--ink);
+}
+.privacy-policy-body a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.privacy-policy-body code {
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+.privacy-updated {
+  font-size: 12px;
+}
+.privacy-table-wrap {
+  overflow-x: auto;
+  margin-block: 18px;
+}
+.privacy-policy table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: left;
+}
+.privacy-policy caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.privacy-policy th,
+.privacy-policy td {
+  padding: 12px;
+  border: 1px solid var(--line);
+  vertical-align: top;
+}
+.privacy-policy thead {
+  background: #eaf0fd;
+}
+.privacy-policy-footer {
+  padding: 0 28px 24px;
+}
+.privacy-policy-footer button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--blue);
+  border-radius: 99px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.privacy-text-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+}
+@media (max-width: 479px) {
+  .privacy-policy-header,
+  .privacy-policy-body {
+    padding: 20px;
+  }
+  .privacy-policy-footer {
+    padding: 0 20px 20px;
+  }
+  .privacy-policy {
+    border-radius: 20px;
+  }
+}
