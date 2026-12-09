@@ -7,14 +7,15 @@ import { serviceAreaNames } from '@/content/service-areas';
 import { googleReviews } from '@/content/google-reviews';
 
 export function BusinessSchema() {
-  const data = {
-    '@context': 'https://schema.org',
+  const imageUrl = new URL(socialImage.src, site.url).href;
+  const business = {
     '@type': 'LocalBusiness',
     '@id': `${site.url}/#fritz`,
     name: site.name,
     description: site.description,
     url: site.url,
-    image: new URL(socialImage.src, site.url).href,
+    image: imageUrl,
+    mainEntityOfPage: { '@id': `${site.url}/#webpage` },
     logo: new URL(logo.src, site.url).href,
     telephone: `+${contact.whatsappNumber}`,
     sameAs: [contact.instagram, googleReviews.profile],
@@ -31,6 +32,28 @@ export function BusinessSchema() {
         itemOffered: { '@type': 'Service', name },
       })),
     },
+  };
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      business,
+      {
+        '@type': 'WebPage',
+        '@id': `${site.url}/#webpage`,
+        url: site.url,
+        name: site.title,
+        description: site.description,
+        inLanguage: 'pt-BR',
+        mainEntity: { '@id': `${site.url}/#fritz` },
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: imageUrl,
+          width: socialImage.width,
+          height: socialImage.height,
+          caption: 'Fritz — Higienização de estofados em Joinville e região',
+        },
+      },
+    ],
   };
   return (
     <script

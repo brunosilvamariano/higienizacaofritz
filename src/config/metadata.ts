@@ -6,7 +6,7 @@ const shareImage = {
   url: socialImage.src,
   width: socialImage.width,
   height: socialImage.height,
-  alt: 'Fritz — Higienização e impermeabilização',
+  alt: 'Fritz — Higienização de estofados em Joinville e região',
   type: 'image/jpeg',
 };
 

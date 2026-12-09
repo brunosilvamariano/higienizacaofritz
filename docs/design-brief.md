@@ -83,3 +83,7 @@ Completar o menu com Avaliações e Contato, junto de Serviços, Sobre o Fritz, 
 Refazer os cards com liberdade criativa: cabeçalho azul sóbrio, foto real circular com aro branco, título com espaço próprio e numeração discreta. Corpo claro com três informações conectadas por linha fina e pontos azuis; CTA azul com WhatsApp. Alturas alinhadas no desktop; duas colunas no tablet e uma no celular. Preservar título da seção, identidade, links reais e demais seções. Substituir integralmente o CSS anterior dos cards, removendo arcos, círculos e camadas sobrepostas sem criar novos arquivos ou dependências.
 
 Correção de direção enviada durante a implementação: as fotos devem ocupar integralmente o topo dos cards. Substituir miniatura circular por foto ampla com título sobre gradiente escuro, mantendo os três pontos, CTA e corpo claro. Preservar a camada da seção acima do retrato em movimento para que ele continue passando atrás dos cards.
+
+## Capa de compartilhamento e buscadores
+
+Usar a captura enviada Studio_Showcase_1796795825409.png como imagem oficial de compartilhamento. Exportar JPEG 1200×630 mantendo a composição completa, com respiro na cor do site. Open Graph e Twitter reutilizam o recurso local importado; WebPage.primaryImageOfPage e LocalBusiness.image apontam à mesma imagem. Preservar favicon e layout. A escolha e a atualização da miniatura no Google são controladas pelo buscador.
