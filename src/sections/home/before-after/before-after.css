@@ -8,12 +8,6 @@
   gap: 48px;
   margin-bottom: 44px;
 }
-.comparison-heading h2 {
-  font-size: var(--type-section);
-  line-height: var(--leading-heading);
-  letter-spacing: var(--tracking-heading);
-  font-weight: var(--weight-heading);
-}
 .comparison-heading h2 em {
   color: var(--blue);
 }
@@ -23,8 +17,6 @@
 }
 .comparison-heading > p {
   max-width: 340px;
-  font-size: var(--type-body);
-  line-height: var(--leading-body);
   color: var(--muted);
   padding-bottom: 5px;
 }
@@ -68,7 +60,7 @@
   border-radius: 99px;
   background: #142136b3;
   color: var(--white);
-  font-size: 12px;
+  font-size: var(--type-small);
   font-weight: 600;
   line-height: 1.5;
   backdrop-filter: blur(8px);
@@ -136,20 +128,16 @@
 .comparison-kicker {
   display: block;
   margin-bottom: 10px;
-  font-size: 10px;
+  font-size: var(--type-label);
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
   color: var(--blue);
-}
-.comparison-caption h3 {
-  font-size: var(--type-card);
-  font-weight: var(--weight-heading);
-  line-height: var(--leading-heading);
 }
 .comparison-caption p {
   margin-top: 10px;
   color: var(--muted);
-  font-size: var(--type-small);
+  font-size: var(--type-body);
   line-height: var(--leading-body);
 }
 .comparison-caption .button {
@@ -169,23 +157,12 @@
   border-color: #ffffff30;
   color: var(--white);
 }
-.comparison-note {
-  padding: 18px 8px 0;
-  border-top: 1px solid var(--line);
-  max-width: 100%;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: var(--leading-body);
-}
 @media (max-width: 767px) {
   .comparison-heading {
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
     margin-bottom: 28px;
-  }
-  .comparison-heading h2 {
-    font-size: clamp(32px, 8.6vw, 42px);
   }
   .comparison-heading > p {
     max-width: none;
@@ -204,7 +181,6 @@
   }
   .comparison-labels span {
     padding: 5px 11px;
-    font-size: 11px;
   }
   .comparison-divider > span {
     width: 44px;
@@ -220,8 +196,5 @@
   .comparison-caption .button {
     width: 100%;
     justify-content: space-between;
-  }
-  .comparison-note {
-    padding-inline: 0;
   }
 }

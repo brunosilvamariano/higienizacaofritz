@@ -1,5 +1,5 @@
 Revisão concluída: antes e depois, resumo Google, contato e rodapé
-Imagens ilustrativas geradas por IA, com autorização expressa e identificação pública.
+Imagens de comparação em WebP; procedência e prompts documentados.
 
 [existente] .editorconfig
 [existente] .env.example

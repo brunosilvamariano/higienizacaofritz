@@ -4,14 +4,14 @@
 
 Em 9 de dezembro de 2026, o proprietário autorizou a criação de imagens com aparência fotográfica para a seção de antes e depois. A geração utilizou a ferramenta integrada image_gen; não houve uso da CLI ou de uma chave de API local. A segunda imagem foi editada a partir da primeira para manter o enquadramento e o ambiente.
 
-As cenas são ilustrativas, geradas por IA, e **não representam um atendimento realizado pela Fritz**. Essa informação permanece visível na seção e nos textos alternativos. Não usar as imagens como comprovação de resultado, depoimento, caso de cliente ou garantia comercial.
+As cenas são ilustrativas, geradas por IA, e **não representam um atendimento realizado pela Fritz**. A procedência é preservada nesta documentação técnica. A pedido do proprietário, a interface não exibe o texto explicativo de origem. Não usar as imagens como comprovação de resultado, depoimento, caso de cliente ou garantia comercial.
 
 ## Arquivos finais
 
 - `src/assets/images/pages/home/before-after/sofa-antes-ilustrativo.webp`
 - `src/assets/images/pages/home/before-after/sofa-depois-ilustrativo.webp`
 
-WebP com 1536 × 1024 pixels, otimizado a partir das saídas originais, sem alteração adicional da composição. A aplicação importa os arquivos como módulos e utiliza next/image. Conteúdo e aviso em `src/sections/home/before-after/before-after.content.ts`.
+WebP com 1536 × 1024 pixels, otimizado a partir das saídas originais, sem alteração adicional da composição. A aplicação importa os arquivos como módulos e utiliza next/image. Conteúdo em `src/sections/home/before-after/before-after.content.ts`.
 
 ## Prompt: antes
 
@@ -29,4 +29,4 @@ Use case: precise-object-edit. Edit target: the supplied generated illustrative 
 
 ## Substituição por fotos reais
 
-Obter autorização e um par do mesmo estofado, com perspectiva e enquadramento compatíveis. Trocar os imports e os textos alternativos. Só alterar o aviso de procedência quando a nova origem estiver comprovada. O controle deslizante não modifica as fotografias; revela a camada anterior sobre a posterior e responde a toque, mouse e teclado.
+Obter autorização e um par do mesmo estofado, com perspectiva e enquadramento compatíveis. Trocar os imports e os textos alternativos. Atualizar a procedência documentada quando a nova origem estiver comprovada. O controle deslizante não modifica as fotografias; revela a camada anterior sobre a posterior e responde a toque, mouse e teclado.

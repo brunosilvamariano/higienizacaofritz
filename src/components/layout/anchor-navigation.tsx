@@ -11,7 +11,7 @@ export function AnchorNavigation() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         if (!disposed && location.hash)
-          navigateAnchor(location.hash, false, 'instant');
+          navigateAnchor(location.hash, false, 'instant', false);
       });
     };
     void document.fonts.ready.then(restore);

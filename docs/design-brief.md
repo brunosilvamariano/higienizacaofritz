@@ -1,8 +1,20 @@
 # Fritz — correção e limpeza
 
+## Coerência tipográfica e limpeza do comparador
+
+Incluir Antes e Depois nos mesmos seletores compartilhados de título de seção, título de card, corpo, etiqueta e ação. Remover os tamanhos e entrelinhas paralelos da seção, inclusive a exceção mobile. Retirar o texto explicativo abaixo do comparador e suas referências ARIA; manter textos alternativos descritivos, instruções do controle e procedência na documentação técnica.
+
+Conferência: títulos do comparador e de Serviços idênticos em tamanho, peso, família, entrelinha e espaçamento no desktop de 1440 px e no mobile de 390 px; subtítulos e botões também compartilham os mesmos papéis. Texto removido, controle por teclado preservado e larguras 320/390/1440 sem transbordamento.
+
+## Contorno no carregamento do hero
+
+Separar a restauração da posição de uma âncora do foco solicitado por uma ação do visitante. No carregamento e no histórico, ajustar a rolagem sem focar automaticamente a seção inteira. Preservar foco e contornos acessíveis dos controles e da navegação acionada pelo visitante. Nenhuma alteração nas dimensões, imagens, cores ou composição do hero.
+
+Reprodução confirmada: carregar #inicio focava a seção, adicionava tabindex=-1 e acionava o contorno global de foco. Após a correção, o carregamento deixa o foco no body e o hero sem outline; Tab mantém o contorno dos links e o atalho para conteúdo continua focando o main.
+
 ## Antes e depois e ajustes de composição — 9 de dezembro de 2026
 
-Adicionar uma seção editorial de antes e depois após o processo e antes das avaliações. Composição elegante com título na escala compartilhada, fotografia ampla em moldura discreta, comparação por controle deslizante acessível e rótulos Antes/Depois, detalhes em azul, sem métricas ou promessas de resultado. O proprietário autorizou expressamente gerar imagens com aparência fotográfica em vez de fornecer pares reais. Usar uma cena ilustrativa de sofá e sua versão higienizada, preservando cenário, enquadramento e textura. Identificar claramente a comparação como ilustrativa, gerada por IA, sem atribuí-la a um atendimento da Fritz. Registrar procedência e prompts na documentação. Componentes e conteúdo seguem a arquitetura por seção; não adicionar dependências.
+Adicionar uma seção editorial de antes e depois após o processo e antes das avaliações. Composição elegante com título na escala compartilhada, fotografia ampla em moldura discreta, comparação por controle deslizante acessível e rótulos Antes/Depois, detalhes em azul, sem métricas ou promessas de resultado. O proprietário autorizou expressamente gerar imagens com aparência fotográfica em vez de fornecer pares reais. Usar uma cena ilustrativa de sofá e sua versão higienizada, preservando cenário, enquadramento e textura. A interface não deve incluir texto explicativo de origem, conforme ajuste posterior solicitado pelo proprietário. Não atribuir a cena a um caso real ou cliente identificado. Registrar procedência e prompts na documentação. Componentes e conteúdo seguem a arquitetura por seção; não adicionar dependências.
 
 No mobile, alinhar Fritz/Joinville e estrelas em uma coluna à esquerda e a marca Google à direita, preservando cores oficiais e o restante do carrossel. Centralizar verticalmente o conteúdo do contato removendo o deslocamento para baixo, sem alterar sua altura ou enquadramento. No rodapé, remover somente o CTA Falar com o Fritz e alinhar a marca e a descrição à esquerda. Preservar navegação, contato, crédito, links de privacidade e demais seções.
 

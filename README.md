@@ -17,23 +17,23 @@
 
 # Fritz · cuidado em cada detalhe
 
-Uma experiência institucional de página única para **higienização e impermeabilização de estofados em Joinville e região**. Fotografias da Fritz, comparador ilustrativo identificado, conteúdo direto e contato pelo WhatsApp, com atenção à navegação, à leitura no celular e à escolha de privacidade.
+Uma experiência institucional de página única para **higienização e impermeabilização de estofados em Joinville e região**. Fotografias da Fritz, comparador interativo, conteúdo direto e contato pelo WhatsApp, com atenção à navegação, à leitura no celular e à escolha de privacidade.
 
 ![Prévia real da página inicial da Fritz](src/assets/images/shared/fritz/social-share.jpg)
 
 ## A experiência
 
-| Conteúdo       | Experiência                                                                    |
-| -------------- | ------------------------------------------------------------------------------ |
-| Apresentação   | Hero com retrato real, chamada principal e acesso aos serviços.                |
-| Serviços       | Fotografias amplas, informações conectadas e orçamento contextualizado.        |
-| Sobre          | Retrato com recorte, redes oficiais e identidade da Fritz.                     |
-| Atendimento    | Sete cidades reais e processo apresentado em etapas.                           |
-| Antes e depois | Comparador por mouse, toque e teclado, com imagens ilustrativas identificadas. |
-| Avaliações     | Relatos atribuídos, link para a fonte, deslize e teclado.                      |
-| Dúvidas        | Acordeão nativo com perguntas do atendimento.                                  |
-| Contato        | Fotos reais, contraste para leitura e WhatsApp.                                |
-| Privacidade    | Política integrada e preferências revisáveis no rodapé.                        |
+| Conteúdo       | Experiência                                                             |
+| -------------- | ----------------------------------------------------------------------- |
+| Apresentação   | Hero com retrato real, chamada principal e acesso aos serviços.         |
+| Serviços       | Fotografias amplas, informações conectadas e orçamento contextualizado. |
+| Sobre          | Retrato com recorte, redes oficiais e identidade da Fritz.              |
+| Atendimento    | Sete cidades reais e processo apresentado em etapas.                    |
+| Antes e depois | Comparador por mouse, toque e teclado, com imagens em WebP.             |
+| Avaliações     | Relatos atribuídos, link para a fonte, deslize e teclado.               |
+| Dúvidas        | Acordeão nativo com perguntas do atendimento.                           |
+| Contato        | Fotos reais, contraste para leitura e WhatsApp.                         |
+| Privacidade    | Política integrada e preferências revisáveis no rodapé.                 |
 
 ### Imagens que pertencem à história da Fritz
 

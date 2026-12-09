@@ -4,6 +4,7 @@ export function navigateAnchor(
   hash: string,
   updateHistory = true,
   behavior: ScrollBehavior = 'smooth',
+  focusTarget = true,
 ) {
   if (!hash.startsWith('#')) return false;
   let id: string;
@@ -30,7 +31,7 @@ export function navigateAnchor(
       : Math.max(0, scrollY + anchor.getBoundingClientRect().top - offset);
   if (updateHistory && location.hash !== hash)
     history.pushState(history.state, '', hash);
-  focusAnchor(hash);
+  if (focusTarget) focusAnchor(hash);
   window.scrollTo({
     top,
     behavior: matchMedia('(prefers-reduced-motion: reduce)').matches

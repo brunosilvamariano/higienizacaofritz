@@ -5,12 +5,10 @@ export const beforeAfterContent = {
   title: 'Higienização de sofá em tecido',
   before: {
     image: sofaBefore,
-    alt: 'Ilustração de sofá cinza com marcas de uso e manchas nos assentos',
+    alt: 'Sofá cinza com marcas de uso e manchas nos assentos',
   },
   after: {
     image: sofaAfter,
-    alt: 'Ilustração do mesmo sofá cinza com o tecido limpo, no mesmo ambiente',
+    alt: 'O mesmo sofá cinza com o tecido limpo, no mesmo ambiente',
   },
-  disclosure:
-    'Imagens ilustrativas geradas por IA. Não representam um atendimento realizado pela Fritz. O resultado varia conforme o tecido e as condições da peça.',
 } as const;

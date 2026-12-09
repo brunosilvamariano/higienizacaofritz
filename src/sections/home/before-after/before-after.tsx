@@ -27,13 +27,10 @@ export function BeforeAfter() {
           </div>
           <p>
             Um novo olhar para o seu estofado. Deslize a divisória e observe os
-            detalhes nesta comparação ilustrativa.
+            detalhes do tecido.
           </p>
         </div>
-        <figure
-          className="comparison-figure"
-          aria-describedby="comparison-note"
-        >
+        <figure className="comparison-figure">
           <div className="comparison-frame">
             <div
               className="comparison-stage"
@@ -78,8 +75,8 @@ export function BeforeAfter() {
                 step={1}
                 value={position}
                 onChange={(event) => setPosition(Number(event.target.value))}
-                aria-label="Comparar o sofá antes e depois da higienização ilustrativa"
-                aria-describedby="comparison-instructions comparison-note"
+                aria-label="Comparar o sofá antes e depois da higienização"
+                aria-describedby="comparison-instructions"
                 aria-valuetext={`${position}% da imagem antes e ${100 - position}% da imagem depois`}
               />
             </div>
@@ -110,9 +107,6 @@ export function BeforeAfter() {
                 </span>
               </a>
             </div>
-            <p id="comparison-note" className="comparison-note">
-              {content.disclosure}
-            </p>
           </figcaption>
         </figure>
       </div>
