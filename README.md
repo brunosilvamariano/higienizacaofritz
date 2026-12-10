@@ -156,6 +156,6 @@ A possibilidade de reutilizar código autoral deve estar formalizada com o clien
 ---
 
 <p align="center">
-  Desenvolvido por <a href="https://brunomarianosilva.com.br/"><strong>Bruno Mariano</strong></a><br>
+  Desenvolvido por <a href="https://www.clarideias.com.br/"><strong>Clarideias</strong></a><br>
   Projeto da Fritz · Fotografias e conteúdo comercial sujeitos aos direitos de seus titulares
 </p>

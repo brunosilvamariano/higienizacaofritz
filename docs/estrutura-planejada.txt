@@ -1,5 +1,5 @@
-Revisão concluída: antes e depois, resumo Google, contato e rodapé
-Imagens de comparação em WebP; procedência e prompts documentados.
+Revisão concluída: crédito Clarideias no rodapé
+Logo PNG transparente no diretório de imagens compartilhadas.
 
 [existente] .editorconfig
 [existente] .env.example
@@ -19,7 +19,7 @@ Imagens de comparação em WebP; procedência e prompts documentados.
 [existente] docs/estrutura-planejada.txt
 [existente] docs/guias/arquitetura.md
 [existente] docs/guias/dependencias.md
-[criado nesta revisão] docs/guias/imagens-ilustrativas.md
+[existente] docs/guias/imagens-ilustrativas.md
 [existente] docs/guias/operacao.md
 [existente] docs/guias/privacidade.md
 [existente] docs/guias/reutilizacao.md
@@ -46,14 +46,14 @@ Imagens de comparação em WebP; procedência e prompts documentados.
 [existente] src/assets/fonts/inter/OFL.txt
 [existente] src/assets/icons/tabler/LICENSE
 [existente] src/assets/images/pages/home/about-fritz/about.webp
-[criado nesta revisão] src/assets/images/pages/home/before-after/sofa-antes-ilustrativo.webp
-[criado nesta revisão] src/assets/images/pages/home/before-after/sofa-depois-ilustrativo.webp
+[existente] src/assets/images/pages/home/before-after/sofa-antes-ilustrativo.webp
+[existente] src/assets/images/pages/home/before-after/sofa-depois-ilustrativo.webp
 [existente] src/assets/images/pages/home/hero/desktop.webp
 [existente] src/assets/images/pages/home/hero/hero.webp
 [existente] src/assets/images/pages/home/services/estofados.webp
 [existente] src/assets/images/pages/home/services/impermeabilizacao.webp
 [existente] src/assets/images/pages/home/services/tapetes.webp
-[existente] src/assets/images/shared/bruno-mariano/assinatura-branca.png
+[criado nesta revisão] src/assets/images/shared/clarideias/clarideias-logo.png
 [existente] src/assets/images/shared/decorations/cleaning-bubbles.svg
 [existente] src/assets/images/shared/fritz/fritz-mark.png
 [existente] src/assets/images/shared/fritz/google-reviews/aline-grasso.webp
@@ -114,9 +114,9 @@ Imagens de comparação em WebP; procedência e prompts documentados.
 [existente] src/lib/plain-click.ts
 [existente] src/sections/home/about-fritz/about.css
 [existente] src/sections/home/about-fritz/about.tsx
-[criado nesta revisão] src/sections/home/before-after/before-after.content.ts
-[criado nesta revisão] src/sections/home/before-after/before-after.css
-[criado nesta revisão] src/sections/home/before-after/before-after.tsx
+[existente] src/sections/home/before-after/before-after.content.ts
+[existente] src/sections/home/before-after/before-after.css
+[existente] src/sections/home/before-after/before-after.tsx
 [existente] src/sections/home/contact/contact.content.ts
 [existente] src/sections/home/contact/contact.css
 [existente] src/sections/home/contact/contact.tsx

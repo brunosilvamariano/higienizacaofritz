@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { ArrowUpRight } from '@/components/ui/icons';
-import developerSignature from '@/assets/images/shared/bruno-mariano/assinatura-branca.png';
+import clarideiasLogo from '@/assets/images/shared/clarideias/clarideias-logo.png';
 import { Brand } from '@/components/layout/header/brand';
 import { contact, whatsappUrl } from '@/config/contact';
 import { PrivacyPreferences } from '@/components/analytics/consent';
@@ -80,30 +80,21 @@ export function Footer() {
           </div>
           <a
             className="footer-developer"
-            href="https://brunomarianosilva.com.br/"
+            href="https://www.clarideias.com.br/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span className="developer-monogram" aria-hidden="true">
-              <Image src={developerSignature} alt="" sizes="135px" />
+            <span className="developer-logo" aria-hidden="true">
+              <Image
+                src={clarideiasLogo}
+                alt=""
+                width={30}
+                height={30}
+                sizes="30px"
+              />
             </span>
             <span>
-              Desenvolvido com{' '}
-              <svg
-                className="developer-heart"
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                role="img"
-                aria-label="amor"
-              >
-                <path d="M12 21s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12Z" />
-              </svg>{' '}
-              por{' '}
-              <strong>
-                Bruno Mariano <span className="developer-role">| DEV</span>
-              </strong>
+              Desenvolvido por <strong>Clarideias</strong>
             </span>
           </a>
         </div>

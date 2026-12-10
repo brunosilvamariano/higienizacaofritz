@@ -1,5 +1,19 @@
 # Fritz — correção e limpeza
 
+## Crédito Clarideias — 10 de dezembro de 2026
+
+Substituir o crédito do rodapé por Desenvolvido por Clarideias, com link para https://www.clarideias.com.br/. Usar a logo PNG enviada pelo proprietário com fundo removido, preservando formas e gradientes. Ícone compacto sem cartão escuro, borda ou sombra de fundo. Preservar tipografia, composição do rodapé, foco por teclado e demais seções. Retirar a assinatura gráfica anterior se não houver outro consumidor. Não alterar documentos de titularidade ou contratos nesta troca de crédito visual.
+
+Arquivo final: src/assets/images/shared/clarideias/clarideias-logo.png, PNG RGBA de 256×256 pixels. Fundo removido pela ferramenta integrada image_gen; alfa preservado na otimização e margem transparente ajustada para o ícone de 30 px. A versão final elimina também o brilho difuso para evitar halo sobre o rodapé claro. Nenhuma biblioteca nova.
+
+Conferência em 320, 390 e 1440 px sem transbordamento. Crédito acessível Desenvolvido por Clarideias com href HTTPS informado; ícone carregado a 30×30 px, fundo CSS transparente e sem sombra. O contorno aparece somente no foco por teclado. PNG com alfa verificado e assinatura anterior removida por não ter outro consumidor na aplicação.
+
+Prompt final utilizado:
+
+```text
+Edit target: the attached original Clarideias logo. Make a clean production-ready transparent PNG cutout of ONLY the three original smooth logo elements: the blue-violet-cyan C ring, the cyan-to-green diagonal rounded bar, and the solid orange dot. Preserve the exact original geometry, gradients, colors and relative positions. Remove the dark navy background and remove the diffuse glow around the orange dot; the orange dot itself must remain solid and unchanged. All areas outside the three colored shapes, including the inside of the C and between the bar and ring, must have alpha=0. The shape interiors must be fully opaque, not speckled, with crisp smooth anti-aliased boundaries. No stray pixels, no grunge, no dark outlines or matte, no checkerboard pixels, no tile or background of any color. This is exact flat logo artwork, not a new drawing or redesign. Deliver centered, ample transparent space, uncropped.
+```
+
 ## Coerência tipográfica e limpeza do comparador
 
 Incluir Antes e Depois nos mesmos seletores compartilhados de título de seção, título de card, corpo, etiqueta e ação. Remover os tamanhos e entrelinhas paralelos da seção, inclusive a exceção mobile. Retirar o texto explicativo abaixo do comparador e suas referências ARIA; manter textos alternativos descritivos, instruções do controle e procedência na documentação técnica.
