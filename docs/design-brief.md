@@ -1,5 +1,13 @@
 # Fritz — correção e limpeza
 
+## Comparador, resumo Google e tablet — 10 de dezembro de 2026
+
+Corrigir a largura da área comparativa para preencher a moldura de maneira simétrica, sem mudar o controle deslizante ou as imagens. O limite de altura não deve reduzir a largura automaticamente. Resumo Google: remover Fritz · Joinville, manter a marca à esquerda e apresentar no celular a nota 5,0, as estrelas amarelas, as 291 avaliações já cadastradas e os links existentes. Manter o fundo mobile transparente.
+
+Para a faixa de tablet de 768 a 991 px, liberar o conteúdo do hero abaixo do cabeçalho e equilibrar as colunas sem mudar a escala tipográfica. Organizar Sobre em uma coluna com retrato e texto de largura controlada, evitando o título comprimido e a grande sobra acima da foto. Preservar as composições de celular e desktop amplo, a imagem em viagem, menu, âncoras, carrossel e movimento reduzido. Sem dependências, páginas ou componentes novos.
+
+Conferência visual em 320, 390, 768 × 776 e 1440 px, com os limites de tablet também inspecionados em 991 e 1024 px. Comparador com margens laterais iguais de 8,8 px no desktop e altura máxima preservada em 640 px. Controle responde a Home, End e setas; navegação das avaliações avança o carrossel e a barra de progresso. No tablet de 768 px, o título de Sobre mantém 41,856 px e passa de quatro para duas linhas, com retrato de 380 px e texto limitado a 640 px. Resumo Google mobile completo, sem cartão de fundo, e sem o rótulo de localização. Nenhuma rolagem horizontal nas larguras verificadas.
+
 ## Crédito Clarideias — 10 de dezembro de 2026
 
 Substituir o crédito do rodapé por Desenvolvido por Clarideias, com link para https://www.clarideias.com.br/. Usar a logo PNG enviada pelo proprietário com fundo removido, preservando formas e gradientes. Ícone compacto sem cartão escuro, borda ou sombra de fundo. Preservar tipografia, composição do rodapé, foco por teclado e demais seções. Retirar a assinatura gráfica anterior se não houver outro consumidor. Não alterar documentos de titularidade ou contratos nesta troca de crédito visual.

@@ -57,14 +57,10 @@
 }
 .google-wordmark {
   letter-spacing: -1.7px;
-  margin-bottom: 16px;
+  margin-bottom: 0;
   font-size: 32px;
   font-weight: 600;
   line-height: 1.2;
-}
-.google-place-label {
-  font-size: 11px;
-  line-height: 1.6;
 }
 .google-rating {
   align-items: center;
@@ -194,11 +190,6 @@
   }
 }
 @media (width<=767px) {
-  .google-place-label {
-    grid-column: 1/-1;
-  }
-}
-@media (width<=767px) {
   .google-rating {
     grid-column: 1/-1;
     margin: 18px 0;
@@ -318,7 +309,6 @@
   position: absolute;
   overflow: hidden;
 }
-.google-place-label,
 .google-rating > div > span {
   font-size: 12px;
 }
@@ -338,7 +328,6 @@
   outline: 3px solid #2854d7;
 }
 @media (width<=767px) {
-  .google-place-label,
   .google-rating > div > span {
     font-size: 13px;
   }
@@ -427,10 +416,6 @@
 }
 #avaliacoes .google-wordmark {
   font-size: 2rem;
-}
-#avaliacoes .google-place-label {
-  font-size: 0.875rem;
-  line-height: 1.5;
 }
 #avaliacoes .google-rating {
   gap: 12px;
@@ -645,12 +630,10 @@
     border: 0;
     border-radius: 0;
     justify-self: stretch;
-    align-items: center;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: 'place wordmark' 'rating wordmark';
-    gap: 8px 20px;
+    align-items: flex-start;
+    gap: 0;
     padding: 0;
-    display: grid;
+    display: flex;
   }
 }
 @media (width<=767px) {
@@ -660,35 +643,19 @@
 }
 @media (width<=767px) {
   #avaliacoes .google-summary .google-wordmark {
-    grid-area: wordmark;
     margin: 0;
     font-size: 2rem;
     line-height: 1.2;
   }
 }
 @media (width<=767px) {
-  #avaliacoes .google-place-label {
-    grid-area: place;
-    margin: 0;
-  }
-}
-@media (width<=767px) {
   #avaliacoes .google-rating {
-    grid-area: rating;
-    margin: 0;
+    margin: 20px 0 0;
   }
 }
 @media (width<=767px) {
   #avaliacoes .google-stars {
     font-size: 1.25rem;
-  }
-}
-@media (width<=767px) {
-  #avaliacoes .google-rating > strong,
-  #avaliacoes .google-rating > div > span,
-  #avaliacoes .google-summary .google-action,
-  #avaliacoes .google-summary .google-all {
-    display: none;
   }
 }
 @media (width<=767px) {
@@ -714,7 +681,7 @@
 }
 @media (width<=767px) {
   #avaliacoes .google-rating > strong {
-    font-size: 2.5rem;
+    font-size: 3rem;
     display: block;
   }
 }
@@ -737,8 +704,9 @@
   display: block;
 }
 @media (width<=767px) {
-  #avaliacoes .google-rating > strong {
-    display: none;
+  #avaliacoes .google-summary .google-all {
+    align-self: flex-end;
+    margin: 12px 0 0;
   }
 }
 #avaliacoes .google-stars:after {
@@ -773,7 +741,6 @@
 
 #avaliacoes
   :is(
-    .google-place-label,
     .google-rating > div > span,
     .google-review-top div > span,
     .google-review-topic,
@@ -843,10 +810,6 @@
 
 .google-wordmark span:nth-child(5) {
   color: #34a853;
-}
-
-.google-place-label {
-  color: var(--muted);
 }
 
 .google-rating > div > span {

@@ -60,9 +60,20 @@
     font-size: 13px;
   }
 }
-@media (width>=768px) and (width<=991px) {
+@media (width>=768px) and (width<992px) {
   .about {
-    gap: 35px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-block: 80px;
+  }
+  .about-portrait {
+    width: min(100%, 380px);
+    margin-inline: auto;
+  }
+  #sobre .about-copy {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
   }
 }
 .about {

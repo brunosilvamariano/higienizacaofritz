@@ -32,6 +32,7 @@
 }
 .comparison-stage {
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9;
   max-height: 640px;
   border-radius: 24px;

@@ -129,7 +129,6 @@ export default function Testimonials() {
               <span>l</span>
               <span>e</span>
             </div>
-            <span className="google-place-label">Fritz · Joinville</span>
             <div className="google-rating">
               <strong>{googleReviews.rating}</strong>
               <div>

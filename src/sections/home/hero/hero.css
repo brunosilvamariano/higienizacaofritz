@@ -757,6 +757,14 @@
     font-size: clamp(2.5rem, 4.6vw, 3.5rem);
   }
 }
+@media (width>=768px) and (width<992px) {
+  #inicio.hero.shell {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+  #inicio .hero-copy {
+    padding-top: 10.5rem;
+  }
+}
 @media (width<=767px) {
   #inicio.hero.shell {
     grid-template-rows: auto minmax(clamp(380px, 110vw, 500px), 1fr);
